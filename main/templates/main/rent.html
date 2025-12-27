@@ -1,0 +1,581 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Hanland Estate - Find Your Dream Home in Dubai{% endblock %}
+
+{% block extra_css %}
+
+<style>
+    body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9fafb;
+        }
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        /* Glassmorphism effect */
+        .glass {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                        url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1920');
+            background-size: cover;
+            background-position: center;
+            min-height: 500px;
+        }
+        
+        /* Property Type Cards */
+        .property-type-card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            /* cursor: pointer; */
+        }
+        
+        .property-type-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+        }
+        
+        .property-type-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 1.25rem;
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(245, 158, 11, 0.1);
+            transition: all 0.5s ease;
+        }
+        
+        .property-type-card:hover .property-type-icon {
+            background: #f59e0b;
+            transform: scale(1.1);
+        }
+        
+        .property-type-card:hover .property-type-icon svg {
+            color: white !important;
+        }
+        
+        /* Property Cards */
+        .property-card {
+            background: white;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .property-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .property-image {
+            position: relative;
+            height: 280px;
+            overflow: hidden;
+        }
+        
+        .property-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .property-card:hover .property-image img {
+            transform: scale(1.1);
+        }
+        
+        .property-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: #1e3a8a;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            z-index: 10;
+        }
+        
+        .property-price {
+            position: absolute;
+            bottom: 1rem;
+            left: 1rem;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 0.75rem 1.5rem;
+            border-radius: 1rem;
+            font-weight: 700;
+            font-size: 1.125rem;
+            color: #1f2937;
+            z-index: 10;
+        }
+        
+        .property-details {
+            padding: 1.5rem;
+        }
+        
+        .property-location {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #6b7280;
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .property-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+        
+        .property-features {
+            display: flex;
+            gap: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e5e7eb;
+        }
+        
+        .property-feature {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #6b7280;
+            font-size: 0.875rem;
+        }
+        
+        /* Search Button */
+        .search-btn {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .search-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(59, 130, 246, 0.4);
+        }
+        
+        /* Section Header */
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .section-subtitle {
+            color: #f59e0b;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+        }
+        
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 1rem;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+        }
+        
+        /* Animation */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-fade-up {
+            animation: fadeUp 0.6s ease-out forwards;
+            opacity: 0;
+        }
+        
+        /* Load More Button */
+        .load-more-btn {
+            background: white;
+            border: 2px solid #e5e7eb;
+            color: #1f2937;
+            font-weight: 600;
+            padding: 1rem 3rem;
+            border-radius: 9999px;
+            transition: all 0.3s ease;
+            /* cursor: pointer; */
+        }
+        
+        .load-more-btn:hover {
+            border-color: #f59e0b;
+            color: #f59e0b;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(245, 158, 11, 0.2);
+        }
+
+        /* Custom Select Styling */
+        select {
+            /* cursor: pointer; */
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%236B7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+            background-position: right 1rem center;
+            background-repeat: no-repeat;
+            background-size: 1.5em 1.5em;
+            padding-right: 2.5rem;
+        }
+</style>
+
+{% endblock %}
+
+{% block content %}
+
+ <section class="hero-section flex items-center justify-center text-white relative">
+        <div class="container mx-auto px-4 text-center z-10">
+            <p class="text-amber-400 font-semibold tracking-widest uppercase text-sm mb-4">RENTAL PROPERTIES</p>
+            <h1 class="font-serif text-5xl md:text-6xl lg:text-7xl font-bold mb-6">
+                Find Your Perfect <span class="text-white">Rental</span>
+            </h1>
+            <p class="text-xl text-gray-200 max-w-2xl mx-auto">
+                Discover premium rental properties across Dubai's most sought-after neighborhoods
+            </p>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="py-8 bg-gray-100 relative">
+        <div class="container mx-auto px-4">
+            <div class="glass p-8 md:p-10 rounded-3xl shadow-2xl -mt-28 relative z-20">
+                <form id="searchForm">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <!-- Location Search -->
+                        <div>
+                            <input 
+                                type="text" 
+                                id="locationInput"
+                                placeholder="Search location..." 
+                                class="w-full h-14 rounded-2xl px-6 bg-white border-2 border-gray-200 focus:border-amber-400 focus:outline-none transition-colors"
+                            />
+                        </div>
+                        
+                        <!-- Property Type -->
+                        <div>
+                            <select 
+                                id="propertyTypeSelect"
+                                class="w-full h-14 rounded-2xl px-6 bg-white border-2 border-gray-200 focus:border-amber-400 focus:outline-none appearance-none transition-colors"
+                            >
+                                <option value="">Property Type</option>
+                                <option value="apartment">Apartment</option>
+                                <option value="villa">Villa</option>
+                                <option value="penthouse">Penthouse</option>
+                                <option value="townhouse">Townhouse</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Bedrooms -->
+                        <div>
+                            <select 
+                                id="bedroomsSelect"
+                                class="w-full h-14 rounded-2xl px-6 bg-white border-2 border-gray-200 focus:border-amber-400 focus:outline-none appearance-none transition-colors"
+                            >
+                                <option value="">Bedrooms</option>
+                                <option value="1">1 Bedroom</option>
+                                <option value="2">2 Bedrooms</option>
+                                <option value="3">3 Bedrooms</option>
+                                <option value="4">4+ Bedrooms</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Search Button -->
+                        <div>
+                            <button 
+                                type="submit" 
+                                class="search-btn w-full h-14 rounded-2xl text-white font-semibold text-base shadow-lg flex items-center justify-center gap-2"
+                            >
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                                </svg>
+                                Search
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Property Types Section -->
+    <section class="py-20 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6" id="propertyTypes">
+                <!-- Property types will be rendered here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Properties Grid Section -->
+    <section class="py-24 bg-white relative">
+        <div class="container mx-auto px-4">
+            <!-- Section Header -->
+            <div class="section-header">
+                <p class="section-subtitle">AVAILABLE NOW</p>
+                <h2 class="section-title">Properties for Rent</h2>
+                <p class="text-gray-600">Browse our selection of premium rental properties in Dubai</p>
+            </div>
+
+            <!-- Properties Grid -->
+            <div id="propertiesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Properties will be rendered here -->
+            </div>
+
+            <!-- Load More Button -->
+            <div class="text-center mt-16">
+                <button class="load-more-btn" id="loadMoreBtn">
+                    Load More Properties
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section py-24 text-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-opacity-10" style="background: radial-gradient(circle at 50% 50%, rgba(245, 158, 11, 0.15), transparent 50%);"></div>
+        <div class="container mx-auto px-4 relative z-10 text-center">
+            <div class="inline-flex items-center gap-3 mb-6">
+                <svg class="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                </svg>
+                <span class="text-amber-400 font-bold uppercase tracking-widest text-sm">Premium Service</span>
+            </div>
+            <h2 class="font-serif text-4xl md:text-5xl font-bold mb-6">Need Help Finding a Rental?</h2>
+            <p class="text-xl text-gray-200 max-w-2xl mx-auto mb-10">
+                Our expert agents will help you find the perfect rental property that matches your lifestyle and budget.
+            </p>
+            <button class="bg-amber-500 hover:bg-amber-600 text-white font-semibold py-4 px-12 rounded-full shadow-xl transition-all duration-300 hover:scale-105">
+                Contact Our Team
+            </button>
+        </div>
+    </section>
+
+{% endblock %}
+
+{% block extra_js %}
+
+<script>
+      const allProperties = [
+            {
+                id: 1,
+                image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800',
+                title: 'Modern Apartment Downtown',
+                location: 'Downtown Dubai',
+                price: 'AED 180,000/year',
+                beds: 3,
+                baths: 3,
+                area: '2,100 sq ft',
+                badge: 'For Rent',
+                propertyType: 'apartment',
+            },
+            {
+                id: 2,
+                image: 'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=800',
+                title: 'Marina View Apartment',
+                location: 'Dubai Marina',
+                price: 'AED 150,000/year',
+                beds: 2,
+                baths: 2,
+                area: '1,500 sq ft',
+                badge: 'For Rent',
+                propertyType: 'apartment',
+            },
+            {
+                id: 3,
+                image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800',
+                title: 'Beachfront Villa',
+                location: 'Palm Jumeirah',
+                price: 'AED 450,000/year',
+                beds: 5,
+                baths: 6,
+                area: '6,500 sq ft',
+                badge: 'For Rent',
+                propertyType: 'villa',
+            },
+            {
+                id: 4,
+                image: 'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=800',
+                title: 'Luxury Penthouse',
+                location: 'Business Bay',
+                price: 'AED 280,000/year',
+                beds: 4,
+                baths: 4,
+                area: '3,800 sq ft',
+                badge: 'For Rent',
+                propertyType: 'penthouse',
+            },
+            {
+                id: 5,
+                image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800',
+                title: 'Golf Course Villa',
+                location: 'Emirates Hills',
+                price: 'AED 380,000/year',
+                beds: 4,
+                baths: 5,
+                area: '5,200 sq ft',
+                badge: 'For Rent',
+                propertyType: 'villa',
+            },
+            {
+                id: 6,
+                image: 'https://images.unsplash.com/photo-1600573472550-8090b5e0745e?w=800',
+                title: 'Studio Apartment',
+                location: 'JVC',
+                price: 'AED 45,000/year',
+                beds: 1,
+                baths: 1,
+                area: '550 sq ft',
+                badge: 'For Rent',
+                propertyType: 'apartment',
+            },
+        ];
+
+        const propertyTypes = [
+            { label: 'Apartment', count: 450, icon: 'home' },
+            { label: 'Villa', count: 180, icon: 'building' },
+            { label: 'Penthouse', count: 65, icon: 'building2' },
+            { label: 'Townhouse', count: 120, icon: 'warehouse' },
+        ];
+
+        // Render Property Types
+        function renderPropertyTypes() {
+            const container = document.getElementById('propertyTypes');
+            container.innerHTML = '';
+            
+            propertyTypes.forEach((type, index) => {
+                const card = document.createElement('div');
+                card.className = 'property-type-card animate-fade-up';
+                card.style.animationDelay = `${index * 0.1}s`;
+                
+                card.innerHTML = `
+                    <div class="property-type-icon">
+                        <svg class="w-7 h-7 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-lg font-bold mb-1 text-gray-800">${type.label}</h3>
+                    <p class="text-gray-600 text-sm">${type.count} Properties</p>
+                `;
+                
+                container.appendChild(card);
+            });
+        }
+
+        // Render Properties
+        function renderProperties(properties) {
+            const grid = document.getElementById('propertiesGrid');
+            grid.innerHTML = '';
+            
+            properties.forEach((property, index) => {
+                const card = document.createElement('div');
+                card.className = 'property-card animate-fade-up';
+                card.style.animationDelay = `${index * 0.1}s`;
+                
+                card.innerHTML = `
+                    <div class="property-image">
+                        <img src="${property.image}" alt="${property.title}">
+                        <span class="property-badge">${property.badge}</span>
+                        <span class="property-price">${property.price}</span>
+                    </div>
+                    <div class="property-details">
+                        <div class="property-location">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                            ${property.location}
+                        </div>
+                        <h3 class="property-title">${property.title}</h3>
+                        <div class="property-features">
+                            <div class="property-feature">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                                </svg>
+                                ${property.beds} Beds
+                            </div>
+                            <div class="property-feature">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z"/>
+                                </svg>
+                                ${property.baths} Baths
+                            </div>
+                            <div class="property-feature">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/>
+                                </svg>
+                                ${property.area}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                grid.appendChild(card);
+            });
+        }
+
+        // Filter Properties
+        function filterProperties() {
+            const location = document.getElementById('locationInput').value.toLowerCase();
+            const propertyType = document.getElementById('propertyTypeSelect').value;
+            const bedrooms = document.getElementById('bedroomsSelect').value;
+            
+            let filtered = allProperties.filter(property => {
+                const matchesLocation = !location || property.location.toLowerCase().includes(location);
+                const matchesType = !propertyType || property.propertyType === propertyType;
+                const matchesBeds = !bedrooms || property.beds >= parseInt(bedrooms);
+                
+                return matchesLocation && matchesType && matchesBeds;
+            });
+            
+            renderProperties(filtered);
+        }
+
+        // Search Form
+        document.getElementById('searchForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            filterProperties();
+        });
+
+        // Load More
+        document.getElementById('loadMoreBtn').addEventListener('click', function() {
+            alert('Loading more properties...');
+        });
+
+        // Initial render
+        renderPropertyTypes();
+        renderProperties(allProperties);
+</script>
+
+{% endblock %}

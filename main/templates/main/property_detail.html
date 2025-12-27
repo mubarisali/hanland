@@ -1,0 +1,994 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load humanize %}
+{% load custom_filters %}
+{% block title %}{{ property.title }} - Hanland Estate{% endblock %}
+
+{% block extra_css %}
+<style>
+    .navbar-container{
+        background: transparent;
+    }
+    :root {
+        --primary: #1a2332;
+        --secondary: #d4af37;
+        --cream: #faf9f6;
+    }
+    
+    /* Reset any padding/margin from base template */
+    body {
+        padding-top: 0 !important;
+    }
+    
+    main, .main-content, #content {
+        padding-top: 0 !important;
+        margin-top: 0 !important;
+    }
+    
+    body { font-family: 'Inter', sans-serif; }
+    .font-serif { font-family: 'Playfair Display', serif; }
+    
+    .gradient-gold {
+        background: linear-gradient(135deg, #D4AF37 0%, #F4E4C1 50%, #D4AF37 100%);
+    }
+    
+    .glass {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+    }
+    
+    .text-shadow-lg {
+        text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    }
+    
+    .btn-premium {
+        background: linear-gradient(135deg, #D4AF37 0%, #F4E4C1 50%, #D4AF37 100%);
+        color: #1a1a1a;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-premium:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
+    }
+    
+    .animate-fade-in {
+        animation: fadeIn 0.6s ease-in;
+    }
+    
+    .delay-100 { animation-delay: 0.1s; }
+    .delay-200 { animation-delay: 0.2s; }
+    .delay-300 { animation-delay: 0.3s; }
+    .delay-400 { animation-delay: 0.4s; }
+    
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    .text-gold { color: #d4a853; }
+    .bg-gold { background-color: #d4a853; }
+    .border-gold { border-color: #d4a853; }
+    
+    /* Image loading improvements */
+    #mainImage {
+        object-fit: cover;
+        object-position: center;
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+    
+    /* Ensure hero section takes full viewport */
+    section:first-of-type {
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+    }
+    
+    /* Override any base.html padding on content */
+    main {
+        padding-top: 0 !important;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- Hero Gallery Section -->
+<section class="relative">
+    <div class="relative h-screen w-full overflow-hidden bg-gray-900" style="height: 100vh;">
+        <!-- Main Image -->
+        {% if property.property_images.first %}
+            <img 
+                id="mainImage"
+                src="{{ property.property_images.first.image }}"
+                alt="{{ property.title }}"
+                class="w-full h-full object-cover transition-all duration-700"
+            />
+        {% elif property.cover %}
+            <img 
+                id="mainImage"
+                src="{{ property.cover }}"
+                alt="{{ property.title }}"
+                class="w-full h-full object-cover transition-all duration-700"
+            />
+        {% else %}
+            <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-gray-800 to-gray-900">
+                <div class="text-white text-center">
+                    <i class="fas fa-image text-6xl mb-4 opacity-30"></i>
+                    <p class="text-xl opacity-50">No Image Available</p>
+                </div>
+            </div>
+        {% endif %}
+        
+        <!-- Gradient Overlay -->
+        <div class="absolute inset-0 bg-gradient-to-t from-gray-900/90 via-gray-900/30 to-transparent"></div>
+
+        <!-- Top Actions - Only Back Button -->
+       <div class="absolute top-24 left-4 md:left-8 z-50">
+    <a 
+        href="{% url 'main:allproperty' %}" 
+        class="flex items-center gap-2 glass px-4 py-2.5 rounded-full text-white hover:bg-gold hover:text-gray-900 transition-all"
+    >
+        <i class="fas fa-chevron-left"></i>
+        <span class="text-sm font-medium">Back to Properties</span>
+    </a>
+</div>
+
+        <!-- Property Title Overlay -->
+        <div class="absolute bottom-32 md:bottom-40 left-0 right-0 px-4 md:px-8 z-10">
+            <div class="container mx-auto">
+                <div class="flex items-center flex-wrap gap-2 mb-3">
+                    <span class="px-3 py-1.5 gradient-gold text-gray-900 text-xs font-bold uppercase tracking-wider rounded-full">
+                        {% if property.property_status %}{{ property.property_status.name }}{% else %}For Sale{% endif %}
+                    </span>
+                   
+                </div>
+                <h1 class="text-3xl md:text-5xl lg:text-6xl font-serif font-bold text-white mb-3 text-shadow-lg leading-tight">
+                    {{ property.title }}
+                </h1>
+                <div class="flex items-center gap-2 text-white/90">
+                    <i class="fas fa-map-marker-alt text-gold text-lg"></i>
+                    <span class="text-base md:text-xl text-white">
+                         {{ property.district.name|default_if_none:"" }}{% if property.district and property.city %}, {% endif %}
+                             {{ property.city.name|default_if_none:"" }}
+                    </span>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Quick Stats Bar - Overlapping the hero section -->
+<section class="relative z-20 -mt-32 md:-mt-36 pb-12">
+    <div class="container mx-auto px-4">
+        <div class="bg-white rounded-2xl shadow-2xl border border-gray-200 p-6 md:p-8 max-w-7xl mx-auto">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-0 md:divide-x divide-gray-200">
+                <div class="text-center md:px-6">
+                    <p class="text-3xl md:text-4xl font-serif font-bold text-gold">AED {{ property.low_price|floatformat:0|intcomma }}</p>
+                    <p class="text-sm text-gray-500 mt-1">{{ property.get_price_per_sqft }}</p>
+                </div>
+              <div class="text-center md:px-6">
+    <div class="flex items-center justify-center gap-2 mb-1">
+        <i class="fas fa-bed text-gold text-2xl"></i>
+        <span class="text-2xl font-bold">
+            {% if bedroom_counts %}
+                {{ bedroom_counts|join:", " }}
+            {% else %}
+                N/A
+            {% endif %}
+        </span>
+    </div>
+    <p class="text-sm text-gray-500">Bedrooms</p>
+</div>
+
+                <div class="text-center md:px-6">
+                    <div class="flex items-center justify-center gap-2 mb-1">
+                        <i class="fas fa-expand text-gold text-2xl"></i>
+                        <span class="text-2xl font-bold">{% if property.min_area %}{{ property.min_area|intcomma }}{% else %}N/A{% endif %}</span>
+                    </div>
+                    <p class="text-sm text-gray-500">Total Area (sqft)</p>
+                </div>
+              <div class="text-center md:px-6 col-span-2 md:col-span-1">
+    {% if property.sales_status %}
+        <span class="inline-flex items-center gap-2 px-4 py-2 
+                     bg-gold/10 text-gold border border-gold/30
+                     text-sm font-bold uppercase tracking-wider rounded-full">
+            <i class="fas fa-tag"></i>
+            {{ property.sales_status.name }}
+        </span>
+    {% else %}
+        <span class="text-sm text-gray-400">N/A</span>
+    {% endif %}
+    <p class="mt-2 text-sm text-gray-500">Sales Status</p>
+</div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Main Content -->
+<section class="py-8 bg-gray-50">
+    <div class="container mx-auto px-4">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+            <!-- Left Content -->
+            <div class="lg:col-span-2 space-y-12">
+                <!-- About -->
+                <div class="animate-fade-in bg-white rounded-2xl p-6 md:p-8 shadow-sm">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 rounded-xl gradient-gold flex items-center justify-center">
+                            <i class="fas fa-home text-gray-900 text-xl"></i>
+                        </div>
+                        <h2 class="text-2xl md:text-3xl font-serif font-bold">About This Property</h2>
+                    </div>
+                   <div class="space-y-4 text-gray-600 leading-relaxed text-lg">
+                        {{ property.description|safe|default:"Discover luxury living at its finest. This exceptional property offers unparalleled comfort and sophistication." }}
+                    </div>
+                </div>
+
+                <!-- Property Details Grid -->
+                <div class="animate-fade-in delay-100 bg-white rounded-2xl p-6 md:p-8 shadow-sm">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 rounded-xl gradient-gold flex items-center justify-center">
+                            <i class="fas fa-ruler text-gray-900 text-xl"></i>
+                        </div>
+                        <h2 class="text-2xl md:text-3xl font-serif font-bold">Property Details</h2>
+                    </div>
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                        {% if property.developer %}
+                        <div class="p-5 rounded-xl bg-gray-50 border border-gray-200 hover:border-gold transition-colors">
+                            <p class="text-sm text-gray-500 mb-1">Developer</p>
+                            <p class="font-bold text-lg">{{ property.developer.name }}</p>
+                        </div>
+                        {% endif %}
+                       {% if property.delivery_date %}
+                            <div class="p-5 rounded-xl bg-gray-50 border border-gray-200 hover:border-gold transition-colors">
+                                <p class="text-sm text-gray-500 mb-1">Handover</p>
+                                 <p class="font-bold text-lg">
+                                     {{ property.delivery_date|date:"Y" }}
+                                </p>
+                            </div>
+                        {% endif %}
+
+                        
+                        <div class="p-5 rounded-xl bg-gray-50 border border-gray-200 hover:border-gold transition-colors">
+                            <p class="text-sm text-gray-500 mb-1">Property Type</p>
+                            <p class="font-bold text-lg">
+                                {% if property_category %}
+                                    {{ property_category }}
+                                {% elif property.property_type %}
+                                    {{ property.property_type.name }}
+                                {% else %}
+                                    Luxury
+                                {% endif %}
+                            </p>
+                        </div>
+                       
+                    </div>
+                </div>
+
+                <!-- Amenities -->
+                {% if property.facilities.exists %}
+                <div class="animate-fade-in delay-300 bg-white rounded-2xl p-6 md:p-8 shadow-sm">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 rounded-xl gradient-gold flex items-center justify-center">
+                            <i class="fas fa-star text-gray-900 text-xl"></i>
+                        </div>
+                        <h2 class="text-2xl md:text-3xl font-serif font-bold">Amenities & Features</h2>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+                        {% for amenity in property.facilities.all %}
+                        <div class="group text-center p-5 rounded-2xl bg-gray-50 border border-gray-200 hover:border-gold hover:shadow-xl transition-all duration-300">
+                            <div class="w-14 h-14 rounded-xl bg-white flex items-center justify-center mx-auto mb-3 group-hover:bg-gold group-hover:scale-110 transition-all duration-300">
+                                <i class="{{ amenity.name|facility_icon }} text-gold group-hover:text-white text-xl"></i>
+                            </div>
+                            <p class="text-sm font-semibold">{{ amenity.name }}</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+
+                <!-- Unit Details Section - Add this BEFORE the Location section -->
+{% if property.grouped_apartments.exists %}
+<div class="animate-fade-in delay-350 bg-white rounded-2xl p-6 md:p-8 shadow-sm">
+    <div class="flex items-center gap-4 mb-6">
+        <div class="w-12 h-12 rounded-xl gradient-gold flex items-center justify-center">
+            <i class="fas fa-building text-gray-900 text-xl"></i>
+        </div>
+        <h2 class="text-2xl md:text-3xl font-serif font-bold">Unit Details</h2>
+    </div>
+    
+    <div class="overflow-x-auto">
+        <table class="w-full">
+            <thead>
+                <tr class="border-b-2 border-gray-200">
+                    <th class="text-left py-4 px-4 font-semibold text-gray-700">Unit Type</th>
+                    <th class="text-left py-4 px-4 font-semibold text-gray-700">Bedrooms</th>
+                    <th class="text-left py-4 px-4 font-semibold text-gray-700">Area (sq.ft)</th>
+                    <th class="text-left py-4 px-4 font-semibold text-gray-700">Starting Price</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for unit in property.grouped_apartments.all %}
+                <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                    <td class="py-4 px-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-gold/10 flex items-center justify-center">
+                                <i class="fas fa-home text-gold"></i>
+                            </div>
+                            <span class="font-semibold text-gray-800">
+                                {{ unit.unit_type|default:"Apartment" }}
+                            </span>
+                        </div>
+                    </td>
+                    <td class="py-4 px-4">
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-bed text-gold"></i>
+                            <span class="font-medium">{{ unit.rooms|default:"N/A" }}</span>
+                        </div>
+                    </td>
+                    <td class="py-4 px-4">
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-expand text-gold"></i>
+                            <span class="font-medium">
+                                {% if unit.min_area %}
+                                    {{ unit.min_area|intcomma }}
+                                {% else %}
+                                    N/A
+                                {% endif %}
+                            </span>
+                        </div>
+                    </td>
+                    <td class="py-4 px-4">
+                        <span class="text-gold font-bold text-lg">
+                            {% if unit.min_price %}
+                                AED {{ unit.min_price|intcomma }}
+                            {% else %}
+                                On Request
+                            {% endif %}
+                        </span>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    
+    <!-- Summary Stats -->
+    
+</div>
+{% endif %}
+                <!-- Location -->
+                <div class="animate-fade-in delay-400 bg-white rounded-2xl p-6 md:p-8 shadow-sm">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 rounded-xl gradient-gold flex items-center justify-center">
+                            <i class="fas fa-map-marker-alt text-gray-900 text-xl"></i>
+                        </div>
+                        <h2 class="text-2xl md:text-3xl font-serif font-bold">Location</h2>
+                    </div>
+                    
+                    <div class="rounded-2xl overflow-hidden border border-gray-200">
+                        <div class="aspect-[16/9] bg-gray-100 relative">
+                           {% if lat and lng %}
+                                <iframe
+                                    src="https://www.google.com/maps?q={{ lat }},{{ lng }}&z=15&output=embed"
+                                         width="100%"
+                                         height="450"
+                                        style="border:0;"
+                                        loading="lazy"
+                                        referrerpolicy="no-referrer-when-downgrade">
+                                </iframe>
+                            {% else %}
+                            <p class="text-gray-500 text-center py-6">Location not available</p>
+                         {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Sidebar -->
+            <div class="lg:col-span-1">
+                <div class="sticky top-24 space-y-6">
+                    <!-- Contact Agent Card -->
+                    <div class="rounded-2xl overflow-hidden border border-gray-200 shadow-xl animate-fade-in bg-white">
+                        <div class="relative h-32 gradient-gold">
+                            <div class="absolute -bottom-12 left-1/2 -translate-x-1/2">
+                                <div class="w-24 h-24 rounded-full overflow-hidden ring-4 ring-white shadow-lg bg-gray-200">
+                                    <i class="fas fa-user-tie text-4xl text-gray-400 flex items-center justify-center h-full"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pt-16 pb-6 px-6 text-center">
+                            <h3 class="font-serif text-xl font-bold">Hanland Estate</h3>
+                            <p class="text-sm text-gold mb-6">Luxury Property Consultant</p>
+
+                            <div class="space-y-3">
+                                <a 
+                                    href="tel:+971501234567"
+                                    class="flex items-center justify-center gap-3 w-full p-4 rounded-xl bg-gold text-white font-semibold hover:bg-gold/90 transition-colors"
+                                >
+                                    <i class="fas fa-phone"></i>
+                                    <span>Call Now</span>
+                                </a>
+                                <a 
+                                    href="https://wa.me/971501234567"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="flex items-center justify-center gap-3 w-full p-4 rounded-xl bg-green-600 text-white font-semibold hover:bg-green-700 transition-colors"
+                                >
+                                    <i class="fab fa-whatsapp"></i>
+                                    <span>WhatsApp</span>
+                                </a>
+                                <a 
+                                    href="mailto:info@hanlandestate.ae"
+                                    class="flex items-center justify-center gap-3 w-full p-4 rounded-xl border border-gray-200 hover:border-gold hover:bg-gray-50 transition-colors"
+                                >
+                                    <i class="fas fa-envelope"></i>
+                                    <span>Email Agent</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Schedule Visit Form -->
+                    <div class="rounded-2xl border border-gray-200 p-6 bg-white shadow-xl animate-fade-in delay-100">
+                        <div class="text-center mb-6">
+                            <div class="w-14 h-14 rounded-xl gradient-gold flex items-center justify-center mx-auto mb-3">
+                                <i class="fas fa-calendar text-gray-900 text-2xl"></i>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold">Schedule a Viewing</h3>
+                            <p class="text-sm text-gray-500 mt-1">Book your private property tour</p>
+                        </div>
+                        
+                        {% if messages %}
+                        <div class="mb-4">
+                            {% for message in messages %}
+                            <div class="{% if message.tags == 'success' %}bg-green-50 border-green-200 text-green-800{% else %}bg-red-50 border-red-200 text-red-800{% endif %} border px-4 py-3 rounded-xl text-sm">
+                                {{ message }}
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                        
+                        <form method="POST" class="space-y-4">
+                            {% csrf_token %}
+                            {{ form.name }}
+                            {{ form.email }}
+                            {{ form.phone }}
+                            {{ form.preferred_date }}
+                            {{ form.message }}
+                            <button type="submit" class="w-full btn-premium py-4 text-base rounded-xl">
+                                Book Viewing
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+<!-- Fullscreen Gallery Modal -->
+<div id="galleryModal" class="fixed inset-0 z-50 bg-gray-900/98 items-center justify-center hidden">
+    <button 
+        onclick="closeGallery()"
+        class="absolute top-6 right-6 w-12 h-12 rounded-full glass flex items-center justify-center hover:bg-gold transition-colors z-10"
+    >
+        <i class="fas fa-times text-white text-xl"></i>
+    </button>
+    
+    <button 
+        onclick="prevImage()"
+        class="absolute left-6 w-14 h-14 rounded-full glass flex items-center justify-center hover:bg-gold transition-colors"
+    >
+        <i class="fas fa-chevron-left text-white text-2xl"></i>
+    </button>
+
+    <div class="max-w-6xl mx-auto px-4">
+        <img 
+            id="galleryImage"
+            src="{% if property.property_images.first %}{{ property.property_images.first.image }}{% elif property.cover %}{{ property.cover }}{% endif %}" 
+            alt="Gallery View"
+            class="max-h-[80vh] w-auto mx-auto rounded-2xl shadow-2xl"
+        />
+        <p class="text-center mt-4 text-white/80 text-lg" id="imageCounter">
+            1 / {{ property.property_images.count }}
+        </p>
+    </div>
+
+    <button 
+        onclick="nextImage()"
+        class="absolute right-6 w-14 h-14 rounded-full glass flex items-center justify-center hover:bg-gold transition-colors"
+    >
+        <i class="fas fa-chevron-right text-white text-2xl"></i>
+    </button>
+
+    <!-- Thumbnails (First 4 Only) -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-3" id="galleryThumbnails">
+        {% for image in property.property_images.all|slice:":4" %}
+        <button 
+            onclick="setActiveImage({{ forloop.counter0 }})"
+            class="gallery-thumbnail w-20 h-10 rounded-lg overflow-hidden transition-all duration-300 border-2 {% if forloop.first %}border-gold scale-110{% else %}border-transparent opacity-50 hover:opacity-100{% endif %}"
+            data-index="{{ forloop.counter0 }}"
+        >
+            <img src="{{ image.image }}" alt="" class="w-full h-full object-cover" />
+        </button>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+
+<script>
+    // Initialize images array safely
+    let images = [];
+    
+    try {
+        images = [
+            {% for image in property.property_images.all %}
+            "{{ image.image }}"{% if not forloop.last %},{% endif %}
+            {% endfor %}
+        ];
+        
+        console.log('Images loaded:', images.length);
+        console.log('Image URLs:', images);
+        
+        // Fallback if no images - don't add placeholder to prevent recursion
+        if (images.length === 0) {
+            console.log('No property images available');
+            {% if property.cover %}
+            images.push("{{ property.cover }}");
+            console.log('Added cover image as fallback');
+            {% endif %}
+        }
+    } catch (error) {
+        console.error('Error loading images:', error);
+        images = [];
+    }
+    
+    let currentImageIndex = 0;
+    let isFavorite = false;
+
+    function setActiveImage(index) {
+        if (!images || images.length === 0) {
+            console.log('No images to set');
+            return;
+        }
+        
+        console.log('Setting image index:', index);
+        currentImageIndex = index;
+        
+        const mainImage = document.getElementById('mainImage');
+        if (mainImage && images[index]) {
+            mainImage.src = images[index];
+            mainImage.style.display = 'block';
+            console.log('Main image set to:', images[index]);
+        }
+        
+        // Update gallery image if gallery exists
+        const galleryImage = document.getElementById('galleryImage');
+        if (galleryImage && images[index]) {
+            galleryImage.src = images[index];
+        }
+        
+        // Update counter if it exists
+        const imageCounter = document.getElementById('imageCounter');
+        if (imageCounter) {
+            imageCounter.textContent = `${index + 1} / ${images.length}`;
+        }
+        
+        // Update gallery thumbnails if they exist
+        document.querySelectorAll('.gallery-thumbnail').forEach((thumb, i) => {
+            if (i === index) {
+                thumb.classList.add('border-gold', 'scale-110');
+                thumb.classList.remove('border-transparent', 'opacity-50');
+            } else {
+                thumb.classList.remove('border-gold', 'scale-110');
+                thumb.classList.add('border-transparent', 'opacity-50');
+            }
+        });
+    }
+
+    function nextImage() {
+        if (!images || images.length === 0) {
+            console.log('No images to advance');
+            return;
+        }
+        currentImageIndex = (currentImageIndex + 1) % images.length;
+        console.log('Next image:', currentImageIndex);
+        setActiveImage(currentImageIndex);
+    }
+
+    function prevImage() {
+        if (!images || images.length === 0) {
+            console.log('No images to go back');
+            return;
+        }
+        currentImageIndex = (currentImageIndex - 1 + images.length) % images.length;
+        console.log('Previous image:', currentImageIndex);
+        setActiveImage(currentImageIndex);
+    }
+
+    function openGallery() {
+        const modal = document.getElementById('galleryModal');
+        if (modal) {
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+    }
+
+    function closeGallery() {
+        const modal = document.getElementById('galleryModal');
+        if (modal) {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+    }
+
+    function toggleFavorite() {
+        isFavorite = !isFavorite;
+        const heartIcon = document.getElementById('heartIcon');
+        const favoriteBtn = document.getElementById('favoriteBtn');
+        
+        if (heartIcon && favoriteBtn) {
+            if (isFavorite) {
+                heartIcon.classList.remove('far');
+                heartIcon.classList.add('fas');
+                favoriteBtn.classList.add('bg-gold');
+                showNotification('Added to favorites!');
+            } else {
+                heartIcon.classList.remove('fas');
+                heartIcon.classList.add('far');
+                favoriteBtn.classList.remove('bg-gold');
+                showNotification('Removed from favorites');
+            }
+        }
+    }
+
+    function shareProperty() {
+        if (navigator.share) {
+            navigator.share({
+                title: '{{ property.title|escapejs }}',
+                text: 'Check out this amazing property!',
+                url: window.location.href
+            }).catch((error) => {
+                if (error.name !== 'AbortError') {
+                    fallbackShare();
+                }
+            });
+        } else {
+            fallbackShare();
+        }
+    }
+
+    function fallbackShare() {
+        const url = window.location.href;
+        navigator.clipboard.writeText(url).then(() => {
+            showNotification('Link copied to clipboard!');
+        }).catch(() => {
+            showNotification('Failed to copy link');
+        });
+    }
+
+    function showNotification(message) {
+        const notification = document.createElement('div');
+        notification.className = 'fixed top-24 right-6 bg-gray-900 text-white px-6 py-4 rounded-xl shadow-2xl z-50 animate-fade-in';
+        notification.innerHTML = `
+            <div class="flex items-center gap-3">
+                <i class="fas fa-check-circle text-gold text-xl"></i>
+                <span class="font-medium">${message}</span>
+            </div>
+        `;
+        
+        document.body.appendChild(notification);
+        
+        setTimeout(() => {
+            notification.style.opacity = '0';
+            notification.style.transform = 'translateY(-20px)';
+            notification.style.transition = 'all 0.3s ease';
+            setTimeout(() => notification.remove(), 300);
+        }, 3000);
+    }
+
+    // ============================================
+    // AUTO-ADVANCE FEATURE FOR HERO SECTION
+    // ============================================
+    let autoAdvanceInterval;
+    
+    function startAutoAdvance() {
+        // Only start if there are multiple images
+        if (!images || images.length <= 1) {
+            console.log('Not enough images for auto-advance');
+            return;
+        }
+        
+        // Clear any existing interval
+        stopAutoAdvance();
+        
+        // Set to 5 seconds (5000 milliseconds)
+        const intervalTime = 5000;
+        
+        console.log('Starting auto-advance with', images.length, 'images');
+        
+        autoAdvanceInterval = setInterval(() => {
+            nextImage();
+        }, intervalTime);
+    }
+    
+    function stopAutoAdvance() {
+        if (autoAdvanceInterval) {
+            clearInterval(autoAdvanceInterval);
+            autoAdvanceInterval = null;
+            console.log('Auto-advance stopped');
+        }
+    }
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+        const galleryModal = document.getElementById('galleryModal');
+        if (galleryModal && !galleryModal.classList.contains('hidden')) {
+            if (e.key === 'ArrowLeft') {
+                prevImage();
+            } else if (e.key === 'ArrowRight') {
+                nextImage();
+            } else if (e.key === 'Escape') {
+                closeGallery();
+            }
+        }
+    });
+
+    // Form validation and enhancement
+    document.addEventListener('DOMContentLoaded', function() {
+        const form = document.querySelector('form');
+        if (form) {
+            const inputs = form.querySelectorAll('input, textarea');
+            
+            inputs.forEach(input => {
+                // Add focus styling
+                input.addEventListener('focus', function() {
+                    this.parentElement.classList.add('ring-2', 'ring-gold', 'ring-opacity-50');
+                });
+                
+                input.addEventListener('blur', function() {
+                    this.parentElement.classList.remove('ring-2', 'ring-gold', 'ring-opacity-50');
+                });
+            });
+            
+            // Form submit enhancement
+            form.addEventListener('submit', function(e) {
+                const submitBtn = form.querySelector('button[type="submit"]');
+                if (submitBtn) {
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Sending...';
+                    submitBtn.disabled = true;
+                }
+            });
+        }
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Lazy load images
+        if ('IntersectionObserver' in window) {
+            const imageObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        if (img.dataset.src) {
+                            img.src = img.dataset.src;
+                            img.removeAttribute('data-src');
+                            observer.unobserve(img);
+                        }
+                    }
+                });
+            });
+            
+            document.querySelectorAll('img[data-src]').forEach(img => {
+                imageObserver.observe(img);
+            });
+        }
+        
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+    });
+
+    // Print functionality
+    function printProperty() {
+        window.print();
+    }
+
+    // Download property brochure (if available)
+    function downloadBrochure() {
+        showNotification('Preparing your brochure...');
+        // Implement actual download logic here
+    }
+
+    // Track property view (analytics)
+    if (typeof gtag === 'function') {
+        gtag('event', 'view_item', {
+            'item_id': '{{ property.external_id }}',
+            'item_name': '{{ property.title|escapejs }}',
+            'item_category': '{{ property.property_category|default:property.property_type.name|escapejs }}',
+            'price': {{ property.low_price|default:0 }}
+        });
+    }
+
+    // Phone number click tracking
+    document.querySelectorAll('a[href^="tel:"]').forEach(link => {
+        link.addEventListener('click', function() {
+            if (typeof gtag === 'function') {
+                gtag('event', 'phone_call', {
+                    'property_id': '{{ property.external_id }}'
+                });
+            }
+        });
+    });
+
+    // WhatsApp click tracking
+    document.querySelectorAll('a[href^="https://wa.me"]').forEach(link => {
+        link.addEventListener('click', function() {
+            if (typeof gtag === 'function') {
+                gtag('event', 'whatsapp_contact', {
+                    'property_id': '{{ property.external_id }}'
+                });
+            }
+        });
+    });
+
+    // Email click tracking
+    document.querySelectorAll('a[href^="mailto:"]').forEach(link => {
+        link.addEventListener('click', function() {
+            if (typeof gtag === 'function') {
+                gtag('event', 'email_contact', {
+                    'property_id': '{{ property.external_id }}'
+                });
+            }
+        });
+    });
+
+    // Image error handling - prevent recursive loading
+    document.querySelectorAll('img').forEach(img => {
+        img.addEventListener('error', function() {
+            // Only set placeholder once to prevent recursion
+            if (!this.dataset.errorHandled) {
+                this.dataset.errorHandled = 'true';
+                this.style.opacity = '0.3';
+                console.log('Image failed to load:', this.src);
+            }
+        });
+    });
+
+    // Back to top button
+    const backToTopBtn = document.createElement('button');
+    backToTopBtn.className = 'fixed bottom-6 right-6 w-12 h-12 rounded-full gradient-gold items-center justify-center shadow-2xl hover:scale-110 transition-all duration-300 z-40 hidden';
+    backToTopBtn.innerHTML = '<i class="fas fa-arrow-up text-gray-900"></i>';
+    backToTopBtn.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+    document.body.appendChild(backToTopBtn);
+
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 500) {
+            backToTopBtn.classList.remove('hidden');
+            backToTopBtn.classList.add('flex');
+        } else {
+            backToTopBtn.classList.add('hidden');
+            backToTopBtn.classList.remove('flex');
+        }
+    });
+
+    // Initialize tooltips (if using a library like Tippy.js)
+    if (typeof tippy === 'function') {
+        tippy('[data-tippy-content]', {
+            theme: 'gold',
+            animation: 'scale'
+        });
+    }
+
+    // Prevent context menu on images (optional, for protection)
+    document.querySelectorAll('img').forEach(img => {
+        img.addEventListener('contextmenu', (e) => {
+            // e.preventDefault(); // Uncomment to disable right-click
+        });
+    });
+
+    // Initialize on page load
+    window.addEventListener('load', () => {
+        console.log('Page loaded');
+        console.log('Images array:', images);
+        
+        // Remove loading states
+        document.body.classList.add('loaded');
+        
+        // Initialize first image
+        if (images && images.length > 0) {
+            console.log('Setting first image');
+            setActiveImage(0);
+            
+            // Start auto-advance for hero section (images change every 5 seconds)
+            startAutoAdvance();
+        } else {
+            console.log('No images available');
+        }
+    });
+
+    // Handle browser back/forward navigation
+    window.addEventListener('popstate', () => {
+        closeGallery();
+    });
+
+    // Add swipe support for mobile
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    document.addEventListener('touchstart', e => {
+        touchStartX = e.changedTouches[0].screenX;
+    });
+
+    document.addEventListener('touchend', e => {
+        touchEndX = e.changedTouches[0].screenX;
+        handleSwipe();
+    });
+
+    function handleSwipe() {
+        const galleryModal = document.getElementById('galleryModal');
+        if (galleryModal && !galleryModal.classList.contains('hidden')) {
+            if (touchEndX < touchStartX - 50) {
+                nextImage();
+            }
+            if (touchEndX > touchStartX + 50) {
+                prevImage();
+            }
+        }
+    }
+
+    // Page visibility API - pause auto-advance when tab is hidden
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+            stopAutoAdvance();
+        } else {
+            startAutoAdvance();
+        }
+    });
+</script>
+
+{% endblock %}

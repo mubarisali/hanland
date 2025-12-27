@@ -1,0 +1,406 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Hanland Estate - Find Your Dream Home in Dubai{% endblock %}
+
+{% block extra_css %}
+
+<style>
+  :root {
+            --primary: #1a2332;
+            --secondary: #d4af37;
+            --cream: #faf9f6;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        .font-serif { font-family: 'Playfair Display', serif; }
+        .bg-primary { background-color: var(--primary); }
+        .bg-secondary { background-color: var(--secondary); }
+        .text-secondary { color: var(--secondary); }
+        .bg-cream { background-color: var(--cream); }
+        
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-up { animation: fadeUp 0.8s ease-out forwards; opacity: 0; }
+        
+        .hero-section {
+            position: relative;
+            min-height: 400px;
+            background: linear-gradient(135deg, #1a2332 0%, #2d3e50 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 4rem 1.5rem;
+        }
+
+        /* Custom Range Slider Styles */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 8px;
+            border-radius: 5px;
+            background: #e5e7eb;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--secondary);
+            /* cursor: pointer; */
+            border: 3px solid white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        input[type="range"]::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--secondary);
+            /* cursor: pointer; */
+            border: 3px solid white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        input[type="range"].property-slider::-webkit-slider-thumb {
+            background: var(--secondary);
+        }
+        input[type="range"].downpayment-slider::-webkit-slider-thumb {
+            background: var(--secondary);
+        }
+        input[type="range"].loanterm-slider::-webkit-slider-thumb {
+            background: var(--primary);
+        }
+</style>
+
+{% endblock %}
+
+{% block content %}
+
+ <section class="hero-section">
+        <div class="container mx-auto px-6 text-white">
+            <p class="text-secondary font-bold uppercase tracking-widest text-sm mb-4">— MORTGAGE SERVICES —</p>
+            <h1 class="font-serif text-4xl md:text-6xl font-bold mb-6">Your Path to Homeownership</h1>
+            <p class="text-xl text-white/90 max-w-3xl mx-auto">
+                Expert mortgage advice and competitive rates to help you finance your dream property in Dubai
+            </p>
+        </div>
+    </section>
+
+    <!-- Calculator Section -->
+    <section class="py-20 bg-cream">
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <!-- Left: Calculator -->
+                <div>
+                    <div class="mb-8">
+                        <p class="text-secondary font-bold uppercase tracking-widest text-sm mb-2">— CALCULATE —</p>
+                        <h2 class="font-serif text-3xl md:text-4xl font-bold text-primary mb-4">Mortgage Calculator</h2>
+                        <p class="text-gray-600">Estimate your monthly payments with our easy-to-use calculator</p>
+                    </div>
+                    
+                    <div class="space-y-8 bg-white p-8 rounded-xl shadow-lg">
+                        <!-- Property Value -->
+                        <div>
+                            <div class="flex justify-between mb-3">
+                                <label class="font-medium text-gray-700">Property Value</label>
+                                <span class="text-secondary font-semibold" id="propertyValueDisplay">AED 2,000,000</span>
+                            </div>
+                            <input 
+                                type="range" 
+                                id="propertyValue" 
+                                class="property-slider"
+                                min="500000" 
+                                max="50000000" 
+                                step="100000" 
+                                value="2000000"
+                            >
+                        </div>
+
+                        <!-- Down Payment -->
+                        <div>
+                            <div class="flex justify-between mb-3">
+                                <label class="font-medium text-gray-700">Down Payment</label>
+                                <span class="text-secondary font-semibold" id="downPaymentDisplay">20% (AED 400,000)</span>
+                            </div>
+                            <input 
+                                type="range" 
+                                id="downPayment" 
+                                class="downpayment-slider"
+                                min="20" 
+                                max="80" 
+                                step="5" 
+                                value="20"
+                            >
+                        </div>
+
+                        <!-- Loan Term -->
+                        <div>
+                            <div class="flex justify-between mb-3">
+                                <label class="font-medium text-gray-700">Loan Term</label>
+                                <span class="text-secondary font-semibold" id="loanTermDisplay">25 years</span>
+                            </div>
+                            <input 
+                                type="range" 
+                                id="loanTerm" 
+                                class="loanterm-slider"
+                                min="5" 
+                                max="25" 
+                                step="1" 
+                                value="25"
+                            >
+                        </div>
+
+                        <!-- Results -->
+                        <div class="pt-6 border-t border-gray-200">
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="bg-cream p-4 rounded-lg text-center">
+                                    <p class="text-sm text-gray-600 mb-1">Loan Amount</p>
+                                    <p class="font-serif text-xl font-bold text-primary" id="loanAmountResult">AED 1,600,000</p>
+                                </div>
+                                <div class="bg-secondary/10 p-4 rounded-lg text-center">
+                                    <p class="text-sm text-gray-600 mb-1">Monthly Payment</p>
+                                    <p class="font-serif text-xl font-bold text-secondary" id="monthlyPaymentResult">AED 8,893</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Benefits -->
+                <div>
+                    <div class="mb-8">
+                        <p class="text-secondary font-bold uppercase tracking-widest text-sm mb-2">— WHY CHOOSE US —</p>
+                        <h2 class="font-serif text-3xl md:text-4xl font-bold text-primary">Expert Mortgage Advice</h2>
+                    </div>
+                    
+                    <ul class="space-y-4 mb-8" id="benefits-list">
+                        <!-- Benefits will be inserted here by JavaScript -->
+                    </ul>
+
+                    <div class="bg-primary text-white p-8 rounded-xl">
+                        <h3 class="font-serif text-2xl font-bold mb-4">Get Pre-Approved Today</h3>
+                        <p class="text-white/80 mb-6">
+                            Our mortgage specialists will find you the best rates from our partner banks.
+                        </p>
+                        <button class="w-full h-14 px-10 rounded-full bg-secondary text-primary hover:bg-secondary/90 font-semibold transition flex items-center justify-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                            </svg>
+                            Speak to an Advisor
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partner Banks Section -->
+    <section class="py-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <p class="text-secondary font-bold uppercase tracking-widest text-sm mb-4">— OUR PARTNERS —</p>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-primary mb-4">Leading Bank Partners</h2>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+                    We work with UAE's top banks to get you the best mortgage rates
+                </p>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6" id="banks-container">
+                <!-- Banks will be inserted here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="py-20 bg-cream">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <p class="text-secondary font-bold uppercase tracking-widest text-sm mb-4">— SIMPLE PROCESS —</p>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-primary">How It Works</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8" id="process-container">
+                <!-- Process steps will be inserted here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+{% endblock %}
+
+{% block extra_js %}
+
+<script>
+ const benefits = [
+            'Compare rates from 15+ banks',
+            'Pre-approval within 48 hours',
+            'Expert guidance throughout',
+            'No hidden fees or charges',
+            'Exclusive bank partnerships',
+            'Post-approval support'
+        ];
+
+        const mortgagePartners = [
+            { name: 'Emirates NBD', rate: '4.49%' },
+            { name: 'ADCB', rate: '4.55%' },
+            { name: 'Mashreq', rate: '4.59%' },
+            { name: 'DIB', rate: '4.65%' }
+        ];
+
+        const processSteps = [
+            { 
+                icon: 'calculator', 
+                title: 'Calculate', 
+                description: 'Use our calculator to estimate your budget' 
+            },
+            { 
+                icon: 'home', 
+                title: 'Apply', 
+                description: 'Submit your application with required documents' 
+            },
+            { 
+                icon: 'percent', 
+                title: 'Compare', 
+                description: 'We compare rates from multiple banks' 
+            },
+            { 
+                icon: 'calendar', 
+                title: 'Approve', 
+                description: 'Get pre-approved within 48 hours' 
+            }
+        ];
+
+        const icons = {
+            checkCircle: `<svg class="w-5 h-5 text-secondary flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>`,
+            calculator: `<svg class="w-8 h-8 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+            </svg>`,
+            home: `<svg class="w-8 h-8 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+            </svg>`,
+            percent: `<svg class="w-8 h-8 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+            </svg>`,
+            calendar: `<svg class="w-8 h-8 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+            </svg>`
+        };
+
+        // ============================================
+        // MORTGAGE CALCULATOR
+        // ============================================
+        
+        const INTEREST_RATE = 4.5; // Fixed at 4.5%
+
+        function formatCurrency(value) {
+            return value.toLocaleString('en-US');
+        }
+
+        function calculateMortgage() {
+            const propertyValue = parseFloat(document.getElementById('propertyValue').value);
+            const downPaymentPercent = parseFloat(document.getElementById('downPayment').value);
+            const loanTermYears = parseFloat(document.getElementById('loanTerm').value);
+
+            // Calculate loan amount
+            const downPaymentAmount = propertyValue * (downPaymentPercent / 100);
+            const loanAmount = propertyValue - downPaymentAmount;
+
+            // Calculate monthly payment
+            const monthlyRate = INTEREST_RATE / 100 / 12;
+            const numberOfPayments = loanTermYears * 12;
+            const monthlyPayment = loanAmount * 
+                (monthlyRate * Math.pow(1 + monthlyRate, numberOfPayments)) / 
+                (Math.pow(1 + monthlyRate, numberOfPayments) - 1);
+
+            // Update displays
+            document.getElementById('propertyValueDisplay').textContent = 
+                `AED ${formatCurrency(propertyValue)}`;
+            document.getElementById('downPaymentDisplay').textContent = 
+                `${downPaymentPercent}% (AED ${formatCurrency(downPaymentAmount)})`;
+            document.getElementById('loanTermDisplay').textContent = 
+                `${loanTermYears} years`;
+            document.getElementById('loanAmountResult').textContent = 
+                `AED ${formatCurrency(Math.round(loanAmount))}`;
+            document.getElementById('monthlyPaymentResult').textContent = 
+                `AED ${formatCurrency(Math.round(monthlyPayment))}`;
+        }
+
+        // Add event listeners to sliders
+        document.getElementById('propertyValue').addEventListener('input', calculateMortgage);
+        document.getElementById('downPayment').addEventListener('input', calculateMortgage);
+        document.getElementById('loanTerm').addEventListener('input', calculateMortgage);
+
+        // Initial calculation
+        calculateMortgage();
+
+        // ============================================
+        // RENDER SECTIONS
+        // ============================================
+
+        // Render Benefits
+        const benefitsList = document.getElementById('benefits-list');
+        benefits.forEach((benefit, index) => {
+            const li = document.createElement('li');
+            li.className = 'flex items-center gap-3 animate-fade-up';
+            li.style.animationDelay = `${index * 0.1}s`;
+            li.innerHTML = `
+                ${icons.checkCircle}
+                <span>${benefit}</span>
+            `;
+            benefitsList.appendChild(li);
+        });
+
+        // Render Banks
+        const banksContainer = document.getElementById('banks-container');
+        mortgagePartners.forEach((bank, index) => {
+            const bankCard = document.createElement('div');
+            bankCard.className = 'bg-white p-6 rounded-xl border border-gray-200 text-center hover:shadow-lg transition-all duration-300 hover:-translate-y-1 animate-fade-up';
+            bankCard.style.animationDelay = `${index * 0.1}s`;
+            bankCard.innerHTML = `
+                <p class="font-semibold text-lg mb-2 text-gray-800">${bank.name}</p>
+                <p class="text-3xl font-serif font-bold text-secondary">${bank.rate}</p>
+                <p class="text-sm text-gray-600">Starting Rate</p>
+            `;
+            banksContainer.appendChild(bankCard);
+        });
+
+        // Render Process Steps
+        const processContainer = document.getElementById('process-container');
+        processSteps.forEach((step, index) => {
+            const stepCard = document.createElement('div');
+            stepCard.className = 'text-center animate-fade-up';
+            stepCard.style.animationDelay = `${index * 0.1}s`;
+            stepCard.innerHTML = `
+                <div class="relative">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-secondary/10 flex items-center justify-center">
+                        ${icons[step.icon]}
+                    </div>
+                    <span class="absolute top-0 right-1/2 translate-x-8 w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center font-bold text-sm">
+                        ${index + 1}
+                    </span>
+                </div>
+                <h3 class="font-serif text-lg font-semibold mb-2 text-primary">${step.title}</h3>
+                <p class="text-gray-600 text-sm">${step.description}</p>
+            `;
+            processContainer.appendChild(stepCard);
+        });
+
+        // Animation observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        document.querySelectorAll('.animate-fade-up').forEach((el) => {
+            observer.observe(el);
+        });
+</script>
+
+{% endblock %}

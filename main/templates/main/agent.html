@@ -1,0 +1,319 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Hanland Estate - Find Your Dream Home in Dubai{% endblock %}
+
+{% block extra_css %}
+
+<style>
+     .footer-newsletter{
+        display: none;
+    }
+:root {
+            --primary: #1a2332;
+            --secondary: #d4af37;
+            --cream: #faf9f6;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        .font-serif { font-family: 'Playfair Display', serif; }
+        .bg-primary { background-color: var(--primary); }
+        .bg-secondary { background-color: var(--secondary); }
+        .text-secondary { color: var(--secondary); }
+        .bg-cream { background-color: var(--cream); }
+        .gradient-navy { background: linear-gradient(135deg, #1a2332 0%, #2d3e50 100%); }
+        
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-up { animation: fadeUp 0.8s ease-out forwards; opacity: 0; }
+        
+        .hero-section {
+            position: relative;
+            min-height: 400px;
+            background: linear-gradient(135deg, #1a2332 0%, #2d3e50 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 4rem 1.5rem;
+        }
+
+        .luxury-card {
+            background: white;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        .luxury-card:hover {
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            transform: translateY(-10px);
+        }
+
+        .text-gradient-gold {
+            background: linear-gradient(135deg, var(--secondary) 0%, #b8941f 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+</style>
+
+{% endblock %}
+
+{% block content %}
+
+  <section class="hero-section">
+        <div class="container mx-auto px-6 text-white">
+            <p class="text-secondary font-bold uppercase tracking-widest text-sm mb-4">— OUR TEAM —</p>
+            <h1 class="font-serif text-4xl md:text-6xl font-bold mb-6">Meet Our Expert Agents</h1>
+            <p class="text-xl text-white/90 max-w-3xl mx-auto">
+                Dedicated professionals committed to finding your perfect property in Dubai
+            </p>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-20 bg-cream relative overflow-hidden">
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8" id="stats-container">
+                <!-- Stats will be inserted here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Agents Grid Section -->
+    <section class="py-24 relative">
+        <div class="absolute top-0 right-0 w-96 h-96 rounded-full bg-secondary/5 blur-3xl"></div>
+        <div class="container mx-auto px-6 relative z-10">
+            <!-- Section Header -->
+            <div class="text-center mb-16">
+                <p class="text-secondary font-bold uppercase tracking-widest text-sm mb-4">— PROPERTY EXPERTS —</p>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-primary mb-4">Our Agents</h2>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+                    Each agent brings unique expertise and dedication to help you achieve your property goals
+                </p>
+            </div>
+
+            <!-- Agents Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="agents-container">
+                <!-- Agents will be inserted here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Join Team CTA Section -->
+  <section class="py-24 bg-[#f7f3ea] text-gray-900 relative overflow-hidden">
+    <!-- Subtle radial highlight -->
+    <div class="absolute inset-0 opacity-40"
+         style="background: radial-gradient(circle at 50% 50%, rgba(202, 167, 97, 0.25), transparent 55%);">
+    </div>
+
+    <div class="container mx-auto px-6 relative z-10">
+        <div class="max-w-2xl mx-auto text-center">
+
+            <div class="inline-flex items-center gap-3 mb-6">
+                <svg class="w-6 h-6 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                </svg>
+                <span class="text-secondary font-bold uppercase tracking-widest text-sm">
+                    JOIN OUR TEAM
+                </span>
+            </div>
+
+            <h2 class="font-serif text-4xl md:text-5xl font-bold mb-6 text-gray-900">
+                Become a Hanland Agent
+            </h2>
+
+            <p class="text-xl text-gray-700 mb-10">
+                Are you passionate about real estate? Join Dubai's premier property consultancy and take your career to new heights.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center max-w-md mx-auto">
+                <input
+                    type="email"
+                    placeholder="Your email address"
+                    class="h-14 rounded-full bg-white border border-gray-300 text-gray-900 placeholder-gray-400 px-6
+                           focus:outline-none focus:ring-2 focus:ring-secondary"
+                />
+                <button
+                    class="h-14 px-8 rounded-full bg-secondary text-primary hover:bg-secondary/90
+                           font-semibold transition shadow-lg">
+                    Apply Now
+                </button>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+{% endblock %}
+
+{% block extra_js %}
+
+<script>
+  const stats = [
+            { icon: 'users', value: '50+', label: 'Expert Agents' },
+            { icon: 'building', value: '1000+', label: 'Properties Sold' },
+            { icon: 'award', value: '15+', label: 'Awards Won' },
+            { icon: 'star', value: '4.9', label: 'Average Rating' }
+        ];
+
+        const agents = [
+            {
+                id: 'a1',
+                image: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400',
+                name: 'Ahmed Al Rashid',
+                title: 'Senior Property Consultant',
+                specialization: 'Luxury Villas',
+                experience: '12 years',
+                deals: '200+',
+                languages: ['English', 'Arabic', 'Hindi'],
+                rating: 4.9
+            },
+            {
+                id: 'a2',
+                image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400',
+                name: 'Sarah Johnson',
+                title: 'Investment Specialist',
+                specialization: 'Off-Plan Properties',
+                experience: '8 years',
+                deals: '150+',
+                languages: ['English', 'French'],
+                rating: 4.8
+            },
+           
+            {
+                id: 'a5',
+                image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400',
+                name: 'James Williams',
+                title: 'Property Manager',
+                specialization: 'Property Management',
+                experience: '15 years',
+                deals: '300+',
+                languages: ['English', 'German'],
+                rating: 4.9
+            },
+            {
+                id: 'a6',
+                image: 'https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?w=400',
+                name: 'Fatima Hassan',
+                title: 'Rental Specialist',
+                specialization: 'Premium Rentals',
+                experience: '7 years',
+                deals: '250+',
+                languages: ['English', 'Arabic', 'Urdu'],
+                rating: 4.8
+            }
+        ];
+
+        // ============================================
+        // ICON SVG TEMPLATES
+        // ============================================
+        
+        const icons = {
+            users: `<svg class="w-7 h-7 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
+            </svg>`,
+            building: `<svg class="w-7 h-7 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+            </svg>`,
+            award: `<svg class="w-7 h-7 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>
+            </svg>`,
+            star: `<svg class="w-7 h-7 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+            </svg>`,
+            phone: `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+            </svg>`,
+            mail: `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>`,
+            starFilled: `<svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+            </svg>`
+        };
+
+        // ============================================
+        // RENDER STATS
+        // ============================================
+        
+        const statsContainer = document.getElementById('stats-container');
+        stats.forEach((stat, index) => {
+            const statCard = document.createElement('div');
+            statCard.className = 'text-center animate-fade-up';
+            statCard.style.animationDelay = `${index * 0.1}s`;
+            statCard.innerHTML = `
+                <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-secondary/10 flex items-center justify-center">
+                    ${icons[stat.icon]}
+                </div>
+                <p class="font-serif text-4xl font-bold text-gradient-gold mb-1">${stat.value}</p>
+                <p class="text-gray-600 font-medium">${stat.label}</p>
+            `;
+            statsContainer.appendChild(statCard);
+        });
+
+        // ============================================
+        // RENDER AGENTS
+        // ============================================
+        
+        const agentsContainer = document.getElementById('agents-container');
+        agents.forEach((agent, index) => {
+            const agentCard = document.createElement('div');
+            agentCard.className = 'group luxury-card animate-fade-up';
+            agentCard.style.animationDelay = `${index * 0.1}s`;
+            agentCard.innerHTML = `
+                <div class="relative overflow-hidden">
+                    <img src="${agent.image}" alt="${agent.name}" class="w-full aspect-[4/5] object-cover transition-transform duration-500 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent opacity-60"></div>
+                    <div class="absolute bottom-4 left-4 right-4 flex justify-between items-end">
+                        <span class="bg-primary/90 backdrop-blur-sm text-white px-4 py-2 rounded-full text-sm font-medium">
+                            ${agent.specialization}
+                        </span>
+                        <span class="bg-secondary text-primary px-3 py-1.5 rounded-full text-sm font-bold flex items-center gap-1 shadow-lg">
+                            ${icons.starFilled} ${agent.rating}
+                        </span>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <h3 class="font-serif text-xl font-bold mb-1 group-hover:text-secondary transition-colors text-primary">${agent.name}</h3>
+                    <p class="text-secondary font-medium mb-4">${agent.title}</p>
+                    <div class="space-y-2 text-sm text-gray-600 mb-5">
+                        <p>${agent.experience} experience • ${agent.deals} deals closed</p>
+                        <p>Languages: ${agent.languages.join(', ')}</p>
+                    </div>
+                    <div class="flex gap-3">
+                        <button class="flex-1 h-11 rounded-xl bg-primary text-white hover:bg-primary/90 transition font-semibold flex items-center justify-center gap-2">
+                            ${icons.phone} Call
+                        </button>
+                        <button class="flex-1 h-11 rounded-xl border-2 border-gray-300 text-primary hover:bg-gray-50 transition font-semibold flex items-center justify-center gap-2">
+                            ${icons.mail} Email
+                        </button>
+                    </div>
+                </div>
+            `;
+            agentsContainer.appendChild(agentCard);
+        });
+
+        // ============================================
+        // ANIMATION OBSERVER
+        // ============================================
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        document.querySelectorAll('.animate-fade-up').forEach((el) => {
+            observer.observe(el);
+        });
+</script>
+
+{% endblock %}

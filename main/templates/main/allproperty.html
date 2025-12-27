@@ -1,0 +1,1647 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load humanize %}
+
+{% block title %}All Properties - Hanland Estate{% endblock %}
+
+{% block extra_css %}
+<style>
+
+    /* Properties Page Styles */
+
+/* Hero Section */
+.hero-section {
+    position: relative;
+    height: 50vh;
+    min-height: 400px;
+    overflow: hidden;
+    padding-top: 80px;
+}
+
+.hero-image-container {
+    position: absolute;
+    inset: 0;
+}
+
+.hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+}
+
+.hero-content {
+    position: relative;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    z-index: 10;
+}
+
+.hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.hero-subtitle {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: #d4af37;
+}
+
+.hero-description {
+    font-size: 1.125rem;
+    max-width: 700px;
+    margin: 0 auto;
+    opacity: 0.9;
+}
+
+/* Search & Filter Section */
+.search-filter-section {
+    position: relative;
+    z-index: 20;
+    margin-top: -2rem;
+    padding: 0 1rem;
+}
+
+.search-filter-card {
+    max-width: 1280px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border-radius: 1rem;
+    padding: 2rem;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(212, 175, 55, 0.1);
+}
+
+.search-row {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.search-input-wrapper {
+    position: relative;
+    flex: 1;
+}
+
+.search-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6b7280;
+    font-size: 1.25rem;
+}
+
+.search-input {
+    width: 100%;
+    height: 3.5rem;
+    padding: 0 1rem 0 3rem;
+    font-size: 1rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.75rem;
+    background: rgba(255, 255, 255, 0.5);
+    transition: all 0.3s ease;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: #d4af37;
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+}
+
+.quick-filters {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.filter-select {
+    height: 3.5rem;
+    padding: 0 1rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.75rem;
+    background: rgba(255, 255, 255, 0.5);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 140px;
+}
+
+.filter-select:hover {
+    border-color: #d4af37;
+}
+
+.filter-select:focus {
+    outline: none;
+    border-color: #d4af37;
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+}
+
+.filter-toggle-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 3.5rem;
+    padding: 0 1.5rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.75rem;
+    background: rgba(255, 255, 255, 0.5);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filter-toggle-btn:hover,
+.filter-toggle-btn[data-active="true"] {
+    background: #d4af37;
+    color: white;
+    border-color: #d4af37;
+}
+
+.filter-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: #1f2937;
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.expanded-filters {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(229, 231, 235, 0.5);
+    animation: fadeIn 0.3s ease;
+}
+
+.filters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.filter-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #6b7280;
+    margin-bottom: 0.5rem;
+}
+
+.filter-input {
+    height: 3rem;
+    padding: 0 1rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.75rem;
+    background: rgba(255, 255, 255, 0.5);
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.filter-input:focus {
+    outline: none;
+    border-color: #d4af37;
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+}
+
+.filter-actions {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-end;
+}
+
+/* Active Filter Pills */
+.active-filters-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(229, 231, 235, 0.5);
+    flex-wrap: wrap;
+}
+
+.active-filter-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: linear-gradient(135deg, #d4af37 0%, #b8941f 100%);
+    color: white;
+    border-radius: 2rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.active-filter-pill:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+}
+
+.active-filter-pill i {
+    font-size: 0.75rem;
+}
+
+/* Results Header */
+.results-header-section {
+    padding: 2rem 1rem;
+}
+
+.results-header {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.results-info {
+    flex: 1;
+}
+
+.results-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.results-subtitle {
+    color: #6b7280;
+    font-size: 1rem;
+}
+
+.category-highlight {
+    color: #d4af37;
+    font-weight: 600;
+}
+
+.results-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.sort-select {
+    height: 2.75rem;
+    padding: 0 1rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.75rem;
+    background: white;
+    font-size: 0.875rem;
+    cursor: pointer;
+    min-width: 200px;
+}
+
+.view-toggle {
+    display: flex;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.75rem;
+    overflow: hidden;
+}
+
+.view-btn {
+    padding: 0.75rem 1rem;
+    border: none;
+    background: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: #6b7280;
+}
+
+.view-btn:hover {
+    background: #f3f4f6;
+}
+
+.view-btn.active {
+    background: #d4af37;
+    color: white;
+}
+
+.view-btn i {
+    font-size: 1.25rem;
+}
+
+/* Properties Grid */
+.properties-grid-section {
+    padding: 0 1rem 4rem;
+}
+
+.properties-grid {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(3,1fr);
+}
+
+.properties-grid[data-view="list"] {
+    grid-template-columns: 1fr;
+}
+
+.property-card-wrapper {
+    opacity: 0;
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+.property-card {
+    background: white;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.property-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+
+.properties-grid[data-view="list"] .property-card {
+    flex-direction: row;
+}
+
+.property-image-link {
+    display: block;
+    position: relative;
+    overflow: hidden;
+}
+
+.property-image {
+    position: relative;
+    width: 100%;
+    padding-top: 66.67%;
+    overflow: hidden;
+}
+
+.properties-grid[data-view="list"] .property-image {
+    width: 40%;
+    padding-top: 0;
+    min-height: 300px;
+}
+
+.property-image img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.property-card:hover .property-image img {
+    transform: scale(1.1);
+}
+
+.property-badges {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    display: flex;
+    gap: 0.5rem;
+    z-index: 10;
+}
+
+.badge {
+    padding: 0.5rem 1rem;
+    border-radius: 2rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.badge-rent {
+    background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+    color: white;
+}
+
+.badge-buy {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white;
+}
+
+.badge-off-plan {
+    background: linear-gradient(135deg, #d4af37 0%, #b8941f 100%);
+    color: white;
+}
+
+.badge-status {
+    background: linear-gradient(135deg, #d4af37 0%, #b8941f 100%);
+    color: white;
+}
+
+.badge-sales {
+    background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+    color: white;
+}
+
+.property-content {
+    padding: 1.5rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.properties-grid[data-view="list"] .property-content {
+    width: 60%;
+}
+
+.property-header {
+    margin-bottom: 1rem;
+}
+
+.property-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.property-title a {
+    color: #1f2937;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.property-title a:hover {
+    color: #d4af37;
+}
+
+.property-location {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #6b7280;
+    font-size: 0.875rem;
+}
+
+.property-location i {
+    color: #d4af37;
+}
+
+.property-price {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #d4af37;
+    margin-bottom: 1rem;
+}
+
+.property-features {
+    display: flex;
+    gap: 1.5rem;
+    padding: 1rem 0;
+    margin-bottom: 1rem;
+    border-top: 1px solid #e5e7eb;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.feature {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #6b7280;
+}
+
+.feature i {
+    color: #d4af37;
+    font-size: 1.125rem;
+}
+
+.property-developer {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: #6b7280;
+    margin-bottom: 1rem;
+    padding: 0.5rem 0;
+}
+
+.developer-label {
+    font-weight: 500;
+}
+
+.developer-name {
+    color: #d4af37;
+    font-weight: 600;
+}
+
+.property-footer {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: auto;
+}
+
+/* Pagination */
+.pagination-wrapper {
+    max-width: 1280px;
+    margin: 3rem auto 0;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+}
+
+.pagination-list {
+    display: flex;
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.pagination-item {
+    display: flex;
+}
+
+.pagination-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.75rem;
+    background: white;
+    color: #1f2937;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.pagination-link:hover {
+    background: #f3f4f6;
+    border-color: #d4af37;
+}
+
+.pagination-link.active {
+    background: #d4af37;
+    color: white;
+    border-color: #d4af37;
+}
+
+.pagination-item.disabled .pagination-link {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.pagination-ellipsis {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 0.5rem;
+    color: #6b7280;
+}
+
+.quick-jump {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+.quick-jump-label,
+.quick-jump-total {
+    font-size: 0.875rem;
+    color: #6b7280;
+}
+
+.quick-jump-input {
+    width: 5rem;
+    height: 2.5rem;
+    padding: 0 0.75rem;
+    text-align: center;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.75rem;
+    font-size: 1rem;
+}
+
+/* No Results */
+.no-results {
+    text-align: center;
+    padding: 5rem 1rem;
+}
+
+.no-results-icon {
+    width: 6rem;
+    height: 6rem;
+    margin: 0 auto 1.5rem;
+    border-radius: 50%;
+    background: #f3f4f6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.no-results-icon i {
+    font-size: 3rem;
+    color: #6b7280;
+}
+
+.no-results-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+}
+
+.no-results-text {
+    color: #6b7280;
+    margin-bottom: 1.5rem;
+}
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: none;
+    font-size: 1rem;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #d4af37 0%, #b8941f 100%);
+    color: #1f2937;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid #e5e7eb;
+    color: #1f2937;
+}
+
+.btn-outline:hover {
+    border-color: #d4af37;
+    background: rgba(212, 175, 55, 0.1);
+}
+
+.btn-ghost {
+    background: transparent;
+    color: #6b7280;
+}
+
+.btn-ghost:hover {
+    background: #f3f4f6;
+    color: #1f2937;
+}
+
+.btn-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid #e5e7eb;
+    background: white;
+    color: #6b7280;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-icon:hover {
+    color: #d4af37;
+    border-color: #d4af37;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in {
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+/* Responsive Design */
+@media (min-width: 768px) {
+    .search-row {
+        flex-direction: row;
+        align-items: center;
+    }
+    
+    .quick-filters {
+        flex-wrap: nowrap;
+    }
+}
+
+@media (min-width: 1024px) {
+    .properties-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.125rem;
+    }
+    
+    .hero-description {
+        font-size: 1rem;
+    }
+    
+    .results-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .results-controls {
+        width: 100%;
+        flex-direction: column;
+    }
+    
+    .sort-select {
+        width: 100%;
+    }
+    
+    .properties-grid[data-view="list"] .property-card {
+        flex-direction: column;
+    }
+    
+    .properties-grid[data-view="list"] .property-image {
+        width: 100%;
+        padding-top: 66.67%;
+        min-height: auto;
+    }
+    
+    .properties-grid[data-view="list"] .property-content {
+        width: 100%;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="hero-image-container">
+        <img src="{% static 'img/dubai1.jpg' %}" alt="Properties" class="hero-image">
+        <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-content">
+        <div class="container">
+            <h1 class="hero-title">
+                {% if current_category %}
+                    {{ current_category }} Properties
+                {% else %}
+                    Explore All Properties
+                {% endif %}
+            </h1>
+            <p class="hero-subtitle">Your Dream Home Awaits</p>
+            <p class="hero-description">
+                {% if current_category %}
+                    Browse through our exclusive collection of {{ current_category|lower }} properties across Dubai
+                {% else %}
+                    Browse through our extensive collection of premium properties across Dubai's most prestigious locations
+                {% endif %}
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Search & Filter Section -->
+<section class="search-filter-section">
+    <div class="container">
+        <div class="search-filter-card">
+            <form method="GET" action="" id="filterForm">
+                <!-- Main Search Row -->
+                <div class="search-row">
+                    <!-- Search Input -->
+                    <div class="search-input-wrapper">
+                        <i class="fas fa-search search-icon"></i>
+                        <input 
+                            type="text" 
+                            name="search" 
+                            placeholder="Search by property name, location..." 
+                            class="search-input"
+                            value="{{ request.GET.search|default:'' }}"
+                        >
+                    </div>
+
+                    <!-- Quick Filters -->
+                    <div class="quick-filters">
+                        <select name="category" class="filter-select" onchange="this.form.submit()">
+                            <option value="">All Categories</option>
+                            <option value="Villa" {% if request.GET.category == 'Villa' %}selected{% endif %}>Villa</option>
+                            <option value="Apartment" {% if request.GET.category == 'Apartment' %}selected{% endif %}>Apartment</option>
+                            <option value="Townhouse" {% if request.GET.category == 'Townhouse' %}selected{% endif %}>Townhouse</option>
+                            <option value="Penthouse" {% if request.GET.category == 'Penthouse' %}selected{% endif %}>Penthouse</option>
+                            <option value="Studio" {% if request.GET.category == 'Studio' %}selected{% endif %}>Studio</option>
+                        </select>
+
+                        <select name="property_type" class="filter-select" onchange="this.form.submit()">
+                            <option value="">All Types</option>
+                            {% for type in property_types %}
+                            <option value="{{ type.name }}" {% if request.GET.property_type == type.name %}selected{% endif %}>
+                                {{ type.name }}
+                            </option>
+                            {% endfor %}
+                        </select>
+
+                        <select name="beds" class="filter-select" onchange="this.form.submit()">
+                            <option value="">Any Beds</option>
+                            <option value="1" {% if request.GET.beds == '1' %}selected{% endif %}>1 Bed</option>
+                            <option value="2" {% if request.GET.beds == '2' %}selected{% endif %}>2 Beds</option>
+                            <option value="3" {% if request.GET.beds == '3' %}selected{% endif %}>3 Beds</option>
+                            <option value="4" {% if request.GET.beds == '4' %}selected{% endif %}>4 Beds</option>
+                            <option value="5" {% if request.GET.beds == '5' %}selected{% endif %}>5+ Beds</option>
+                        </select>
+
+                        <button 
+                            type="button" 
+                            class="filter-toggle-btn" 
+                            id="filterToggle"
+                            data-active="{% if request.GET.city or request.GET.developer or request.GET.price_max or request.GET.category %}true{% endif %}"
+                        >
+                            <i class="fas fa-sliders-h"></i>
+                            <span>Filters</span>
+                            {% if active_filters_count > 0 %}
+                            <span class="filter-badge">{{ active_filters_count }}</span>
+                            {% endif %}
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Active Filters Display -->
+                {% if request.GET.category or request.GET.city or request.GET.developer or request.GET.status or request.GET.beds or request.GET.price_min or request.GET.price_max %}
+                <div class="active-filters-bar">
+                    <span style="color: #6b7280; font-size: 0.875rem; font-weight: 500;">Active Filters:</span>
+                    
+                    {% if request.GET.category %}
+                    <a href="?{% for key, value in request.GET.items %}{% if key != 'category' and key != 'page' %}{{ key }}={{ value }}&{% endif %}{% endfor %}" class="active-filter-pill">
+                        <span>{{ request.GET.category }}</span>
+                        <i class="fas fa-times"></i>
+                    </a>
+                    {% endif %}
+
+                    {% if request.GET.beds %}
+                    <a href="?{% for key, value in request.GET.items %}{% if key != 'beds' and key != 'page' %}{{ key }}={{ value }}&{% endif %}{% endfor %}" class="active-filter-pill">
+                        <span>{{ request.GET.beds }} Bed{% if request.GET.beds != '1' %}s{% endif %}</span>
+                        <i class="fas fa-times"></i>
+                    </a>
+                    {% endif %}
+
+                   {% if request.GET.city %}
+                        <a href="?{% for key, value in request.GET.items %}{% if key != 'city' and key != 'page' %}{{ key }}={{ value }}&{% endif %}{% endfor %}" class="active-filter-pill">
+                            <span>City</span>
+                             <i class="fas fa-times"></i>
+                        </a>
+                    {% endif %}
+
+                    {% if request.GET.status %}
+                    <a href="?{% for key, value in request.GET.items %}{% if key != 'status' and key != 'page' %}{{ key }}={{ value }}&{% endif %}{% endfor %}" class="active-filter-pill">
+                        <span>{{ request.GET.status }}</span>
+                        <i class="fas fa-times"></i>
+                    </a>
+                    {% endif %}
+
+                    {% if request.GET.price_min %}
+                    <a href="?{% for key, value in request.GET.items %}{% if key != 'price_min' and key != 'page' %}{{ key }}={{ value }}&{% endif %}{% endfor %}" class="active-filter-pill">
+                        <span>Min: AED {{ request.GET.price_min|intcomma }}</span>
+                        <i class="fas fa-times"></i>
+                    </a>
+                    {% endif %}
+
+                    {% if request.GET.price_max %}
+                    <a href="?{% for key, value in request.GET.items %}{% if key != 'price_max' and key != 'page' %}{{ key }}={{ value }}&{% endif %}{% endfor %}" class="active-filter-pill">
+                        <span>Max: AED {{ request.GET.price_max|intcomma }}</span>
+                        <i class="fas fa-times"></i>
+                    </a>
+                    {% endif %}
+
+                    <a href="{% url 'main:allproperty' %}" class="btn-ghost" style="padding: 0.5rem 1rem; font-size: 0.875rem;">
+                        <i class="fas fa-redo"></i> Clear All
+                    </a>
+                </div>
+                {% endif %}
+
+                <!-- Expanded Filters -->
+                <div class="expanded-filters" id="expandedFilters" style="display: {% if request.GET.city or request.GET.developer or request.GET.price_max or request.GET.status or request.GET.district or request.GET.area_min %}block{% else %}none{% endif %};">
+                    <div class="filters-grid">
+                        <div class="filter-group">
+                            <label class="filter-label">City</label>
+                            <select name="city" class="filter-input">
+                                <option value="">Any City</option>
+                                {% for city in cities %}
+                                <option value="{{ city.slug }}" {% if request.GET.city == city.slug %}selected{% endif %}>
+                                    {{ city.name }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label class="filter-label">District</label>
+                            <select name="district" class="filter-input">
+                                <option value="">Any District</option>
+                                {% for district in districts %}
+                                <option value="{{ district.id }}" {% if request.GET.district == district.id|stringformat:"s" %}selected{% endif %}>
+                                    {{ district.name }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label class="filter-label">Developer</label>
+                            <select name="developer" class="filter-input">
+                                <option value="">Any Developer</option>
+                                {% for developer in developers %}
+                                <option value="{{ developer.slug }}" {% if request.GET.developer == developer.slug %}selected{% endif %}>
+                                    {{ developer.name }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label class="filter-label">Status</label>
+                            <select name="status" class="filter-input">
+                                <option value="">Any Status</option>
+                                {% for status in property_statuses %}
+                                <option value="{{ status.name }}" {% if request.GET.status == status.name %}selected{% endif %}>
+                                    {{ status.name }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label class="filter-label">Min Price (AED)</label>
+                            <input 
+                                type="number" 
+                                name="price_min" 
+                                class="filter-input" 
+                                placeholder="Minimum price"
+                                value="{{ request.GET.price_min|default:'' }}"
+                            >
+                        </div>
+
+                        <div class="filter-group">
+                            <label class="filter-label">Max Price (AED)</label>
+                            <input 
+                                type="number" 
+                                name="price_max" 
+                                class="filter-input" 
+                                placeholder="Maximum price"
+                                value="{{ request.GET.price_max|default:'' }}"
+                            >
+                        </div>
+
+                        <div class="filter-group">
+                            <label class="filter-label">Min Area (sq.ft)</label>
+                            <input 
+                                type="number" 
+                                name="area_min" 
+                                class="filter-input" 
+                                placeholder="Minimum area"
+                                value="{{ request.GET.area_min|default:'' }}"
+                            >
+                        </div>
+
+                        <div class="filter-group filter-actions">
+                            <button type="submit" class="btn btn-primary">Apply Filters</button>
+                            <a href="{% url 'main:allproperty' %}" class="btn btn-ghost">
+                                <i class="fas fa-times"></i>
+                                Reset
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- Results Header -->
+<section class="results-header-section">
+    <div class="container">
+        <div class="results-header">
+            <div class="results-info">
+                <h2 class="results-title">
+                    {{ properties.paginator.count|intcomma }} 
+                    {% if current_category %}{{ current_category }}{% endif %} 
+                    Properties Found
+                </h2>
+                <p class="results-subtitle">
+                    Showing {{ properties.start_index }} - {{ properties.end_index }} of {{ properties.paginator.count|intcomma }}
+                    {% if current_category %}
+                        <span class="category-highlight">• Filtered by {{ current_category }}</span>
+                    {% endif %}
+                </p>
+            </div>
+
+            <div class="results-controls">
+                <!-- Sort Dropdown -->
+                <select name="sort" class="sort-select" onchange="updateSort(this.value)">
+                    <option value="newest" {% if request.GET.sort == 'newest' or not request.GET.sort %}selected{% endif %}>Newest First</option>
+                    <option value="price_low" {% if request.GET.sort == 'price_low' %}selected{% endif %}>Price: Low to High</option>
+                    <option value="price_high" {% if request.GET.sort == 'price_high' %}selected{% endif %}>Price: High to Low</option>
+                    <option value="area_high" {% if request.GET.sort == 'area_high' %}selected{% endif %}>Largest Area</option>
+                    <option value="area_low" {% if request.GET.sort == 'area_low' %}selected{% endif %}>Smallest Area</option>
+                </select>
+
+                <!-- View Toggle -->
+                <div class="view-toggle">
+                    <button 
+                        class="view-btn {% if view_mode == 'grid' or not view_mode %}active{% endif %}" 
+                        onclick="setViewMode('grid')"
+                        data-view="grid"
+                    >
+                        <i class="fas fa-th"></i>
+                    </button>
+                    <button 
+                        class="view-btn {% if view_mode == 'list' %}active{% endif %}" 
+                        onclick="setViewMode('list')"
+                        data-view="list"
+                    >
+                        <i class="fas fa-list"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Properties Grid -->
+<section class="properties-grid-section">
+    <div class="container">
+        {% if properties %}
+        <div class="properties-grid" id="propertiesGrid" data-view="{{ view_mode|default:'grid' }}">
+            {% for property in properties %}
+            <div class="property-card-wrapper animate-fade-in" style="animation-delay: {{ forloop.counter0|add:'50' }}ms;">
+                <div class="property-card">
+                    <a href="{% url 'main:property_detail' property.slug %}" class="property-image-link">
+                        <div class="property-image">
+                            {% if property.property_images.first %}
+                            <img src="{{ property.property_images.first.image }}" alt="{{ property.title }}" loading="lazy">
+                            {% elif property.cover %}
+                            <img src="{{ property.cover }}" alt="{{ property.title }}" loading="lazy">
+                            {% else %}
+                            <img src="{% static 'images/placeholder-property.jpg' %}" alt="{{ property.title }}" loading="lazy">
+                            {% endif %}
+                            <div class="property-badges">
+                                {% if property.property_status %}
+                                <span class="badge badge-status">
+                                    {{ property.property_status.name }}
+                                </span>
+                                {% endif %}
+                                {% if property.sales_status %}
+                                <span class="badge badge-sales">
+                                    {{ property.sales_status.name }}
+                                </span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </a>
+
+                    <div class="property-content">
+                        <div class="property-header">
+                            <h3 class="property-title">
+                                <a href="{% url 'main:property_detail' property.slug %}">{{ property.title }}</a>
+                            </h3>
+                            <p class="property-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                {% if property.district %}
+                                    {{ property.district.name }}{% if property.city %}, {{ property.city.name }}{% endif %}
+                                {% elif property.address %}
+                                    {{ property.address }}
+                                {% elif property.address_text %}
+                                    {{ property.address_text|truncatewords:5 }}
+                                {% else %}
+                                    Location Available
+                                {% endif %}
+                            </p>
+                        </div>
+
+                        <div class="property-price">
+                            {% if property.low_price %}
+                            AED {{ property.low_price|intcomma }}
+                            {% else %}
+                            Price on Request
+                            {% endif %}
+                        </div>
+
+                        <div class="property-features">
+                            {% if property.grouped_apartments.first %}
+                            <div class="feature">
+                                <i class="fas fa-bed"></i>
+                                <span>{{ property.grouped_apartments.first.rooms }} BR</span>
+                            </div>
+                            {% endif %}
+                            {% if property.min_area %}
+                            <div class="feature">
+                                <i class="fas fa-expand"></i>
+                                <span>{{ property.min_area|intcomma }} sq.ft</span>
+                            </div>
+                            {% endif %}
+                            {% if property.property_type %}
+                            <div class="feature">
+                                <i class="fas fa-home"></i>
+                                <span>{{ property.property_type.name }}</span>
+                            </div>
+                            {% endif %}
+                        </div>
+
+                        {% if property.developer %}
+                        <div class="property-developer">
+                            <span class="developer-label">By:</span>
+                            <span class="developer-name">{{ property.developer.name }}</span>
+                        </div>
+                        {% endif %}
+
+                        <div class="property-footer">
+                            <a href="{% url 'main:property_detail' property.slug %}" class="btn btn-outline">
+                                View Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination-wrapper">
+            <nav class="pagination" aria-label="Page navigation">
+                <ul class="pagination-list">
+                    {% if properties.has_previous %}
+                    <li class="pagination-item">
+                        <a href="?page={{ properties.previous_page_number }}{% for key, value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}" class="pagination-link">
+                            <i class="fas fa-chevron-left"></i>
+                            <span>Previous</span>
+                        </a>
+                    </li>
+                    {% else %}
+                    <li class="pagination-item disabled">
+                        <span class="pagination-link">
+                            <i class="fas fa-chevron-left"></i>
+                            <span>Previous</span>
+                        </span>
+                    </li>
+                    {% endif %}
+
+                    <!-- First page -->
+                    <li class="pagination-item">
+                        <a href="?page=1{% for key, value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}" 
+                           class="pagination-link {% if properties.number == 1 %}active{% endif %}">
+                            1
+                        </a>
+                    </li>
+
+                    {% if properties.number > 3 %}
+                    <li class="pagination-item">
+                        <span class="pagination-ellipsis">...</span>
+                    </li>
+                    {% endif %}
+
+                    <!-- Pages around current -->
+                    {% for num in properties.paginator.page_range %}
+                        {% if num > 1 and num < properties.paginator.num_pages %}
+                            {% if num >= properties.number|add:'-1' and num <= properties.number|add:'1' %}
+                            <li class="pagination-item">
+                                <a href="?page={{ num }}{% for key, value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}" 
+                                   class="pagination-link {% if properties.number == num %}active{% endif %}">
+                                    {{ num }}
+                                </a>
+                            </li>
+                            {% endif %}
+                        {% endif %}
+                    {% endfor %}
+
+                    {% if properties.number < properties.paginator.num_pages|add:'-2' %}
+                    <li class="pagination-item">
+                        <span class="pagination-ellipsis">...</span>
+                    </li>
+                    {% endif %}
+
+                    <!-- Last page -->
+                    {% if properties.paginator.num_pages > 1 %}
+                    <li class="pagination-item">
+                        <a href="?page={{ properties.paginator.num_pages }}{% for key, value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}" 
+                           class="pagination-link {% if properties.number == properties.paginator.num_pages %}active{% endif %}">
+                            {{ properties.paginator.num_pages }}
+                        </a>
+                    </li>
+                    {% endif %}
+
+                    {% if properties.has_next %}
+                    <li class="pagination-item">
+                        <a href="?page={{ properties.next_page_number }}{% for key, value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}" class="pagination-link">
+                            <span>Next</span>
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+                    </li>
+                    {% else %}
+                    <li class="pagination-item disabled">
+                        <span class="pagination-link">
+                            <span>Next</span>
+                            <i class="fas fa-chevron-right"></i>
+                        </span>
+                    </li>
+                    {% endif %}
+                </ul>
+            </nav>
+
+            <!-- Quick Jump -->
+            <div class="quick-jump">
+                <span class="quick-jump-label">Go to page:</span>
+                <input 
+                    type="number" 
+                    class="quick-jump-input" 
+                    min="1" 
+                    max="{{ properties.paginator.num_pages }}"
+                    placeholder="{{ properties.number }}"
+                    onkeypress="handleQuickJump(event, {{ properties.paginator.num_pages }})"
+                >
+                <span class="quick-jump-total">of {{ properties.paginator.num_pages }}</span>
+            </div>
+        </div>
+
+        {% else %}
+        <div class="no-results">
+            <div class="no-results-icon">
+                <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <h3 class="no-results-title">No Properties Found</h3>
+            <p class="no-results-text">
+                {% if current_category %}
+                    No {{ current_category|lower }} properties match your current filters. Try adjusting your search criteria.
+                {% else %}
+                    Try adjusting your filters to see more results
+                {% endif %}
+            </p>
+            <a href="{% url 'main:allproperty' %}" class="btn btn-primary">Reset All Filters</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Properties Page JavaScript
+
+// Filter Toggle
+const filterToggle = document.getElementById('filterToggle');
+const expandedFilters = document.getElementById('expandedFilters');
+
+if (filterToggle) {
+    filterToggle.addEventListener('click', function() {
+        const isVisible = expandedFilters.style.display !== 'none';
+        expandedFilters.style.display = isVisible ? 'none' : 'block';
+        this.setAttribute('data-active', !isVisible);
+    });
+}
+
+// View Mode Toggle
+function setViewMode(mode) {
+    const grid = document.getElementById('propertiesGrid');
+    if (grid) {
+        grid.setAttribute('data-view', mode);
+        
+        // Update active button
+        document.querySelectorAll('.view-btn').forEach(btn => {
+            btn.classList.remove('active');
+            if (btn.getAttribute('data-view') === mode) {
+                btn.classList.add('active');
+            }
+        });
+        
+        // Save preference
+        localStorage.setItem('viewMode', mode);
+    }
+}
+
+// Load saved view mode
+document.addEventListener('DOMContentLoaded', function() {
+    const savedViewMode = localStorage.getItem('viewMode');
+    if (savedViewMode) {
+        setViewMode(savedViewMode);
+    }
+});
+
+// Sort Update
+function updateSort(value) {
+    const url = new URL(window.location.href);
+    url.searchParams.set('sort', value);
+    url.searchParams.set('page', '1'); // Reset to first page
+    window.location.href = url.toString();
+}
+
+// Quick Jump Pagination
+function handleQuickJump(event, maxPages) {
+    if (event.key === 'Enter') {
+        const value = parseInt(event.target.value);
+        if (value >= 1 && value <= maxPages) {
+            const url = new URL(window.location.href);
+            url.searchParams.set('page', value);
+            window.location.href = url.toString();
+        } else {
+            alert(`Please enter a page number between 1 and ${maxPages}`);
+            event.target.value = '';
+        }
+    }
+}
+
+// Toggle Favorite
+function toggleFavorite(propertyId) {
+    // Get current favorites from localStorage
+    let favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+    
+    // Check if already favorited
+    const index = favorites.indexOf(propertyId);
+    const button = event.currentTarget;
+    const icon = button.querySelector('i');
+    
+    if (index > -1) {
+        // Remove from favorites
+        favorites.splice(index, 1);
+        icon.classList.remove('fas');
+        icon.classList.add('far');
+        showNotification('Removed from favorites');
+    } else {
+        // Add to favorites
+        favorites.push(propertyId);
+        icon.classList.remove('far');
+        icon.classList.add('fas');
+        showNotification('Added to favorites');
+    }
+    
+    // Save to localStorage
+    localStorage.setItem('favorites', JSON.stringify(favorites));
+}
+
+// Load favorites on page load
+document.addEventListener('DOMContentLoaded', function() {
+    const favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+    
+    // Update heart icons for favorited properties
+    document.querySelectorAll('.btn-icon').forEach(btn => {
+        const propertyId = parseInt(btn.getAttribute('onclick').match(/\d+/)[0]);
+        if (favorites.includes(propertyId)) {
+            const icon = btn.querySelector('i');
+            icon.classList.remove('far');
+            icon.classList.add('fas');
+        }
+    });
+});
+
+// Show Notification
+function showNotification(message) {
+    // Remove existing notification if any
+    const existing = document.querySelector('.notification');
+    if (existing) {
+        existing.remove();
+    }
+    
+    // Create notification
+    const notification = document.createElement('div');
+    notification.className = 'notification';
+    notification.innerHTML = `
+        <div class="notification-content">
+            <i class="fas fa-check-circle"></i>
+            <span>${message}</span>
+        </div>
+    `;
+    
+    // Add styles
+    notification.style.cssText = `
+        position: fixed;
+        top: 2rem;
+        right: 2rem;
+        background: #1f2937;
+        color: white;
+        padding: 1rem 1.5rem;
+        border-radius: 0.75rem;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        animation: slideIn 0.3s ease;
+    `;
+    
+    document.body.appendChild(notification);
+    
+    // Auto remove after 3 seconds
+    setTimeout(() => {
+        notification.style.animation = 'slideOut 0.3s ease';
+        setTimeout(() => notification.remove(), 300);
+    }, 3000);
+}
+
+// Add notification animations
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes slideIn {
+        from {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+    
+    @keyframes slideOut {
+        from {
+            transform: translateX(0);
+            opacity: 1;
+        }
+        to {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+    }
+    
+    .notification-content {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+    
+    .notification-content i {
+        color: #d4af37;
+        font-size: 1.25rem;
+    }
+`;
+document.head.appendChild(style);
+
+// Smooth scroll to top on page change
+if (window.location.hash === '') {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Form auto-submit on filter change
+document.querySelectorAll('select[onchange*="submit"]').forEach(select => {
+    select.addEventListener('change', function() {
+        // Show loading state
+        const form = this.closest('form');
+        if (form) {
+            const btn = document.createElement('div');
+            btn.className = 'loading-overlay';
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+            btn.style.cssText = `
+                position: fixed;
+                inset: 0;
+                background: rgba(255, 255, 255, 0.8);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 9999;
+                font-size: 2rem;
+                color: #d4af37;
+            `;
+            document.body.appendChild(btn);
+        }
+    });
+});
+
+// Lazy load images
+if ('IntersectionObserver' in window) {
+    const imageObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const img = entry.target;
+                if (img.dataset.src) {
+                    img.src = img.dataset.src;
+                    img.removeAttribute('data-src');
+                    observer.unobserve(img);
+                }
+            }
+        });
+    });
+    
+    document.querySelectorAll('img[data-src]').forEach(img => {
+        imageObserver.observe(img);
+    });
+}
+
+// Animate property cards on scroll
+if ('IntersectionObserver' in window) {
+    const cardObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry, index) => {
+            if (entry.isIntersecting) {
+                entry.target.style.animationDelay = `${index * 50}ms`;
+                entry.target.classList.add('animate-fade-in');
+                cardObserver.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    });
+    
+    document.querySelectorAll('.property-card-wrapper').forEach(card => {
+        cardObserver.observe(card);
+    });
+}
+
+// Handle browser back button
+window.addEventListener('popstate', function() {
+    location.reload();
+});
+
+// Clear search on escape key
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+        const searchInput = document.querySelector('.search-input');
+        if (searchInput && document.activeElement === searchInput) {
+            searchInput.value = '';
+            searchInput.blur();
+        }
+    }
+});
+
+// Share properties list
+function shareProperties() {
+    if (navigator.share) {
+        navigator.share({
+            title: 'Hanland Estate Properties',
+            text: 'Check out these amazing properties in Dubai',
+            url: window.location.href
+        }).catch(() => {
+            copyToClipboard(window.location.href);
+        });
+    } else {
+        copyToClipboard(window.location.href);
+    }
+}
+
+function copyToClipboard(text) {
+    navigator.clipboard.writeText(text).then(() => {
+        showNotification('Link copied to clipboard!');
+    }).catch(() => {
+        showNotification('Failed to copy link');
+    });
+}
+</script>
+{% endblock %}

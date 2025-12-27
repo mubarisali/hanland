@@ -1,0 +1,1480 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Hanland Estate - Find Your Dream Home in Dubai{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* ===========================
+       CSS Variables & Reset
+       =========================== */
+    :root {
+        /* Colors */
+        --primary: #1a2332;
+        --primary-foreground: #ffffff;
+        --secondary: #d4a853;
+        --secondary-foreground: #1a2332;
+        --background: #ffffff;
+        --foreground: #1a2332;
+        --cream: #faf8f5;
+
+        /* Fonts */
+        --font-serif: 'Playfair Display', Georgia, serif;
+        --font-sans: 'Inter', -apple-system, sans-serif;
+
+        /* Transitions */
+        --transition-base: 300ms ease;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: var(--font-sans);
+        color: var(--foreground);
+        background-color: var(--background);
+        line-height: 1.6;
+    }
+
+    .container {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+
+    /* ===========================
+       Hero Section Styles
+       =========================== */
+    .hero-section {
+        position: relative;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    /* Background */
+    .hero-background {
+        position: absolute;
+        inset: 0;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        transform: scale(1.05);
+        animation: scaleIn 20s ease-in-out infinite alternate;
+    }
+
+    @keyframes scaleIn {
+        0% {
+            transform: scale(1.05);
+        }
+
+        100% {
+            transform: scale(1.1);
+        }
+    }
+
+    /* Overlay */
+    .hero-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to bottom,
+                rgba(26, 35, 50, 0.3),
+                rgba(26, 35, 50, 0.5),
+                rgba(26, 35, 50, 0.9));
+    }
+
+    /* Decorative Elements */
+    .decorative-elements {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+    }
+
+    .glow-orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(80px);
+        animation: pulseGlow 4s ease-in-out infinite;
+    }
+
+    .glow-orb-1 {
+        top: 5rem;
+        left: 2.5rem;
+        width: 18rem;
+        height: 18rem;
+        background-color: rgba(212, 168, 83, 0.15);
+    }
+
+    .glow-orb-2 {
+        bottom: 5rem;
+        right: 2.5rem;
+        width: 24rem;
+        height: 24rem;
+        background-color: rgba(212, 168, 83, 0.1);
+        animation-delay: 1.5s;
+    }
+
+    @keyframes pulseGlow {
+
+        0%,
+        100% {
+            opacity: 0.4;
+            transform: scale(1);
+        }
+
+        50% {
+            opacity: 0.6;
+            transform: scale(1.1);
+        }
+    }
+
+    .float-dot {
+        position: absolute;
+        border-radius: 50%;
+        background-color: var(--secondary);
+        animation: float 6s ease-in-out infinite;
+    }
+
+    .float-dot-1 {
+        top: 33%;
+        right: 25%;
+        width: 1rem;
+        height: 1rem;
+        animation-delay: 0.5s;
+    }
+
+    .float-dot-2 {
+        top: 50%;
+        left: 25%;
+        width: 0.75rem;
+        height: 0.75rem;
+        opacity: 0.8;
+        animation-delay: 1s;
+    }
+
+    .float-dot-3 {
+        bottom: 33%;
+        right: 33%;
+        width: 0.5rem;
+        height: 0.5rem;
+        animation-delay: 2s;
+    }
+
+    @keyframes float {
+
+        0%,
+        100% {
+            transform: translateY(0) translateX(0);
+        }
+
+        25% {
+            transform: translateY(-20px) translateX(10px);
+        }
+
+        50% {
+            transform: translateY(0) translateX(20px);
+        }
+
+        75% {
+            transform: translateY(20px) translateX(10px);
+        }
+    }
+
+    /* Decorative Lines */
+    .decorative-line {
+        position: absolute;
+        top: 50%;
+        height: 1px;
+        width: 8rem;
+        pointer-events: none;
+    }
+
+    .decorative-line-left {
+        left: 0;
+        background: linear-gradient(to right, rgba(212, 168, 83, 0.5), transparent);
+    }
+
+    .decorative-line-right {
+        right: 0;
+        background: linear-gradient(to left, rgba(212, 168, 83, 0.5), transparent);
+    }
+
+    /* Hero Content */
+    .hero-content {
+        position: relative;
+        z-index: 10;
+        text-align: center;
+        padding: 5rem 1rem;
+    }
+
+    .hero-subtitle {
+        display: inline-flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 2rem;
+        animation: fadeUp 0.8s ease-out;
+    }
+
+    .subtitle-line {
+        width: 3rem;
+        height: 1px;
+    }
+
+    .subtitle-line:first-child {
+        background: linear-gradient(to right, transparent, var(--secondary));
+    }
+
+    .subtitle-line:last-child {
+        background: linear-gradient(to left, transparent, var(--secondary));
+    }
+
+    .subtitle-text {
+        color: var(--secondary);
+        font-weight: 700;
+        letter-spacing: 0.3em;
+        font-size: 0.875rem;
+    }
+
+    .hero-title {
+        font-family: var(--font-serif);
+        font-size: clamp(2.5rem, 8vw, 4.5rem);
+        font-weight: 700;
+        color: var(--primary-foreground);
+        margin-bottom: 2rem;
+        line-height: 1.1;
+        text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        animation: fadeUp 0.8s ease-out 0.2s both;
+    }
+
+    .hero-title-highlight {
+        display: block;
+        margin-top: 0.75rem;
+        background: linear-gradient(135deg, #d4a853 0%, #f0d791 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .hero-description {
+        font-size: clamp(1rem, 2vw, 1.25rem);
+        color: rgba(255, 255, 255, 0.9);
+        max-width: 48rem;
+        margin: 0 auto 3rem;
+        line-height: 1.8;
+        animation: fadeUp 0.8s ease-out 0.4s both;
+    }
+
+    .hero-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        justify-content: center;
+        align-items: center;
+        animation: fadeUp 0.8s ease-out 0.6s both;
+    }
+
+    @keyframes fadeUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Buttons */
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 1rem 2.5rem;
+        border-radius: 9999px;
+        font-size: 1rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all var(--transition-base);
+        cursor: pointer;
+        position: relative;
+        z-index: 10;
+    }
+
+    .btn-primary {
+        background-color: var(--secondary);
+        color: var(--secondary-foreground);
+        box-shadow: 0 8px 24px rgba(212, 168, 83, 0.3);
+    }
+
+    .btn-primary:hover {
+        background-color: rgba(212, 168, 83, 0.9);
+        box-shadow: 0 12px 32px rgba(212, 168, 83, 0.4);
+        transform: scale(1.05);
+    }
+
+    .btn-outline {
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        color: var(--primary-foreground);
+        backdrop-filter: blur(8px);
+    }
+
+    .btn-outline:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .btn-icon {
+        width: 1.25rem;
+        height: 1.25rem;
+    }
+
+    /* Bottom Gradient */
+    .hero-bottom-gradient {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 10rem;
+        background: linear-gradient(to top,
+                var(--background),
+                rgba(255, 255, 255, 0.5),
+                transparent);
+        pointer-events: none;
+    }
+
+    @media (min-width: 640px) {
+        .hero-buttons {
+            flex-direction: row;
+        }
+    }
+
+    /* ===========================
+       Stats Section Styles
+       =========================== */
+   
+
+    .stats-section {
+    background: #faf7f2;
+    padding: 5rem 0;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3rem;
+    text-align: center;
+}
+
+/* Icon */
+.stat-icon {
+    font-size: 28px;
+    color: #f4b400;
+    margin-bottom: 16px;
+}
+
+/* Number */
+.stat-item h3 {
+    font-family: "Playfair Display", serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: #0f2a55;
+    margin-bottom: 6px;
+}
+
+/* Label */
+.stat-item p {
+    font-size: 15px;
+    color: #6b7280;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2.5rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+    /* ===========================
+       Exclusive Properties Section
+       =========================== */
+    .exclusive-section {
+        padding: 6rem 2rem;
+        background: #fafafa;
+        text-align: center;
+    }
+
+    .section-header .subtitle {
+        color: #d4a853;
+        font-size: 13px;
+        letter-spacing: 2px;
+        font-weight: 600;
+    }
+
+    .section-header h2 {
+        font-size: 42px;
+        font-weight: 700;
+        margin: 10px 0;
+    }
+
+    .section-header p {
+        color: #6b7280;
+        max-width: 600px;
+        margin: auto;
+    }
+
+    .property-grid {
+        margin-top: 4rem;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+    }
+
+    .property-card {
+        position: relative;
+        height: 300px;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+        transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .property-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.2);
+    }
+
+    .property-card a {
+        display: block;
+        width: 100%;
+        height: 100%;
+        position: relative;
+        text-decoration: none;
+    }
+
+    .property-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s ease;
+    }
+
+    .property-card:hover img {
+        transform: scale(1.08);
+    }
+
+    .property-card h3 {
+        position: absolute;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+        color: #fff;
+        font-size: 26px;
+        font-weight: 700;
+        z-index: 2;
+        letter-spacing: 0.5px;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    .view-all {
+        margin-top: 3.5rem;
+    }
+
+    .view-btn {
+        display: inline-block;
+        background: #0f2a55;
+        color: #fff;
+        padding: 14px 36px;
+        border-radius: 30px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background 0.3s ease;
+        cursor: pointer;
+    }
+
+    .view-btn:hover {
+        background: #0c2145;
+        transform: translateY(-2px);
+    }
+
+    /* ===========================
+       Explore Dubai Section
+       =========================== */
+    .explore-section {
+        padding: 6rem 0;
+        background: #fff;
+    }
+
+    .slider-wrapper {
+        overflow: hidden;
+        margin-top: 4rem;
+    }
+
+    .slider-track {
+        display: flex;
+        gap: 24px;
+        transition: transform 0.6s ease;
+    }
+
+    .location-card {
+        min-width: 300px;
+        height: 380px;
+        border-radius: 22px;
+        overflow: hidden;
+        position: relative;
+        cursor: pointer;
+    }
+
+    .location-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s ease;
+    }
+
+    .location-card:hover img {
+        transform: scale(1.1);
+    }
+
+    .card-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, #0f2a55, transparent);
+    }
+
+    .card-content {
+        position: absolute;
+        bottom: 24px;
+        left: 24px;
+        color: #fff;
+    }
+
+    .card-content span {
+        font-size: 13px;
+        opacity: 0.9;
+    }
+
+    .card-content h3 {
+        font-size: 22px;
+        margin-top: 5px;
+    }
+
+    .card-arrow {
+        position: absolute;
+        top: 18px;
+        right: 18px;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: #c7b04c;
+        color: #000;
+        font-size: 22px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transform: translateY(-10px);
+        transition: all 0.4s ease;
+    }
+
+    .location-card:hover .card-arrow {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .slider-controls {
+        margin-top: 30px;
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .slider-btn {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        border: none;
+        font-size: 20px;
+        cursor: pointer;
+        background: #0f2a55;
+        color: #fff;
+        transition: background 0.3s ease;
+    }
+
+    .slider-btn:hover {
+        background: #091d3a;
+    }
+
+    /* ===========================
+       Why Section
+       =========================== */
+    .why-section {
+        padding: 6rem 0;
+        background: linear-gradient(135deg, #071a3d, #0c2a5c);
+        color: #fff;
+        position: relative;
+    }
+
+    .why-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        gap: 5rem;
+        align-items: center;
+    }
+
+    .subtitle {
+        color: #c7b04c;
+        letter-spacing: 2px;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .why-content h2 {
+        font-size: 44px;
+        line-height: 1.2;
+        margin: 12px 0 18px;
+    }
+
+    .desc {
+        color: #cbd5e1;
+        max-width: 520px;
+    }
+
+    .why-list {
+        list-style: none;
+        margin: 30px 0;
+        padding: 0;
+    }
+
+    .why-list li {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 14px;
+        font-size: 16px;
+    }
+
+    .why-list span {
+        background: rgba(199, 176, 76, 0.2);
+        color: #c7b04c;
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .primary-btn {
+        display: inline-block;
+        padding: 14px 36px;
+        background: #c7b04c;
+        color: #000;
+        border-radius: 999px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+    .primary-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 15px 40px rgba(199, 176, 76, 0.4);
+    }
+
+    .why-image-wrapper {
+        position: relative;
+    }
+
+    .why-image {
+        width: 100%;
+        border-radius: 26px;
+        position: relative;
+        z-index: 2;
+    }
+
+    .image-frame {
+        position: absolute;
+        top: -18px;
+        right: -18px;
+        width: 100%;
+        height: 100%;
+        border: 2px solid rgba(199, 176, 76, 0.4);
+        border-radius: 26px;
+        z-index: 1;
+    }
+
+    .rating-card {
+        position: absolute;
+        bottom: -40px;
+        left: -40px;
+        background: #fff;
+        color: #000;
+        padding: 18px 24px;
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+        animation: floatCard 3.5s ease-in-out infinite;
+        z-index: 3;
+    }
+
+    .rating-card h3 {
+        margin: 0;
+        font-size: 28px;
+    }
+
+    .rating-card p {
+        margin: 0;
+        font-size: 14px;
+        color: #6b7280;
+    }
+
+    .star {
+        width: 52px;
+        height: 52px;
+        border-radius: 14px;
+        background: rgba(199, 176, 76, 0.2);
+        color: #c7b04c;
+        font-size: 26px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    @keyframes floatCard {
+        0% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-14px);
+        }
+
+        100% {
+            transform: translateY(0);
+        }
+    }
+
+    @media (max-width: 991px) {
+        .why-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .rating-card {
+            left: 20px;
+            bottom: -30px;
+        }
+    }
+
+    /* ===========================
+       Services Section
+       =========================== */
+    .services-section {
+        padding: 6rem 0;
+        background: #fafafa;
+    }
+
+    .section-header {
+        text-align: center;
+        max-width: 720px;
+        margin: 0 auto 5rem;
+    }
+
+    .section-subtitle {
+        font-size: 0.85rem;
+        letter-spacing: 0.25em;
+        color: #f4b400;
+        font-weight: 600;
+    }
+
+    .section-title {
+        font-family: "Playfair Display", serif;
+        font-size: 3rem;
+        margin: 1rem 0;
+        color: #0f172a;
+    }
+
+    .section-desc {
+        color: #64748b;
+        font-size: 1.05rem;
+    }
+
+    .services-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2.5rem;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+    
+    /* Center the last 2 cards in second row */
+    .service-card:nth-child(4) {
+        grid-column: 1 / 2;
+        margin-left: auto;
+        margin-right: 1.25rem;
+    }
+    
+    .service-card:nth-child(5) {
+        grid-column: 2 / 3;
+        margin-left: 1.25rem;
+        margin-right: auto;
+    }
+
+    .service-card {
+        background: #fff;
+        border-radius: 2rem;
+        padding: 3.5rem 2.5rem;
+        text-align: center;
+        text-decoration: none;
+        border: 1px solid #f0f0f0;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        cursor: pointer;
+        min-height: 360px;
+    }
+
+    .service-card:hover {
+        transform: translateY(-12px);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+        border-color: #f4b400;
+    }
+
+    .icon-box {
+        width: 100px;
+        height: 100px;
+        margin: 0 auto 2rem;
+        border-radius: 1.75rem;
+        background: linear-gradient(135deg, #fff9e6, #fffbf0);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .service-card:hover .icon-box {
+        transform: scale(1.1) rotate(-5deg);
+        background: linear-gradient(135deg, #f4b400, #ffd966);
+    }
+
+    .icon-box img {
+        width: 44px;
+        height: 44px;
+        filter: brightness(0) saturate(100%) invert(61%) sepia(93%) saturate(476%) hue-rotate(3deg) brightness(94%) contrast(93%);
+        transition: filter 0.4s ease;
+    }
+
+    .service-card:hover .icon-box img {
+        filter: brightness(0) saturate(100%) invert(0%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(0%) contrast(100%);
+    }
+
+    .service-card h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.5rem;
+        color: #1a1a1a;
+        margin-bottom: 1rem;
+        font-weight: 600;
+        line-height: 1.3;
+    }
+
+    .service-card p {
+        font-size: 1rem;
+        line-height: 1.7;
+        color: #666;
+        margin-bottom: 1.5rem;
+        flex-grow: 1;
+    }
+
+    .explore {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-weight: 600;
+        font-size: 1rem;
+        color: #f4b400;
+        opacity: 0;
+        transform: translateY(10px);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        margin-top: auto;
+    }
+
+    .service-card:hover .explore {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .explore span {
+        font-size: 1.2rem;
+        transition: transform 0.3s ease;
+    }
+
+    .service-card:hover .explore span {
+        transform: translateX(4px);
+    }
+
+    .service-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: linear-gradient(90deg, #f4b400, #ffd966);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .service-card:hover::before {
+        transform: scaleX(1);
+    }
+
+    .service-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at top right,
+                rgba(244, 180, 0, 0.08),
+                transparent 60%);
+        opacity: 0;
+        transition: opacity 0.4s ease;
+        pointer-events: none;
+    }
+
+    .service-card:hover::after {
+        opacity: 1;
+    }
+
+    .service-card:hover p {
+        color: #444;
+    }
+
+    @media (max-width: 1200px) {
+        .services-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+        
+        .service-card:nth-child(4),
+        .service-card:nth-child(5) {
+            margin-left: 0;
+            margin-right: 0;
+            grid-column: auto;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .services-grid {
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+        
+        .service-card {
+            padding: 3rem 2rem;
+            min-height: 300px;
+        }
+        
+        .service-card:nth-child(4),
+        .service-card:nth-child(5) {
+            margin-left: 0;
+            margin-right: 0;
+            grid-column: auto;
+        }
+    }
+
+    /* ===========================
+       CTA Section
+       =========================== */
+    .cta-section {
+        padding: 6rem 0;
+    }
+
+    .cta-box {
+        position: relative;
+        background: #faf7f2;
+        border-radius: 42px;
+        padding: 4rem 2rem;
+        overflow: hidden;
+        text-align: center;
+    }
+
+    .cta-content {
+        position: relative;
+        z-index: 2;
+        max-width: 780px;
+        margin: auto;
+    }
+
+    .cta-subtitle {
+        display: inline-block;
+        font-size: 13px;
+        letter-spacing: 2px;
+        color: #c7b04c;
+        font-weight: 600;
+        margin-bottom: 12px;
+    }
+
+    .cta-content h2 {
+        font-size: 42px;
+        font-family: "Playfair Display", serif;
+        color: #0f2a55;
+        margin-bottom: 14px;
+    }
+
+    .cta-content p {
+        color: #6b7280;
+        font-size: 16px;
+        max-width: 520px;
+        margin: 0 auto 36px;
+    }
+
+    .cta-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+
+    .cta-btn {
+        padding: 14px 36px;
+        border-radius: 999px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+    .cta-btn.primary {
+        background: #0f2a55;
+        color: #fff;
+        box-shadow: 0 20px 40px rgba(15, 42, 85, 0.25);
+    }
+
+    .cta-btn.primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 30px 60px rgba(15, 42, 85, 0.35);
+    }
+
+    .cta-btn.outline {
+        background: transparent;
+        border: 1.5px solid #d6dae3;
+        color: #0f2a55;
+    }
+
+    .cta-btn.outline:hover {
+        background: #fff;
+    }
+
+    .cta-pattern {
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(#e5e7eb 1px, transparent 1px);
+        background-size: 18px 18px;
+        opacity: 0.25;
+    }
+
+    .cta-glow {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(90px);
+        opacity: 0.45;
+    }
+
+    .glow-left {
+        width: 280px;
+        height: 280px;
+        background: #c7b04c;
+        top: -60px;
+        left: -60px;
+    }
+
+    .glow-right {
+        width: 360px;
+        height: 360px;
+        background: #c7b04c;
+        bottom: -80px;
+        right: -80px;
+    }
+
+    @media (max-width: 768px) {
+        .cta-content h2 {
+            font-size: 32px;
+        }
+
+        .cta-box {
+            padding: 3rem 1.5rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="hero-background"
+        style="background-image: url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=1920');"></div>
+    <div class="hero-overlay"></div>
+    
+    <div class="decorative-elements">
+        <div class="glow-orb glow-orb-1"></div>
+        <div class="glow-orb glow-orb-2"></div>
+        <div class="float-dot float-dot-1"></div>
+        <div class="float-dot float-dot-2"></div>
+        <div class="float-dot float-dot-3"></div>
+    </div>
+
+    <div class="decorative-line decorative-line-left"></div>
+    <div class="decorative-line decorative-line-right"></div>
+
+    <div class="container hero-content">
+        <div class="hero-subtitle">
+            <span class="subtitle-line"></span>
+            <span class="subtitle-text">WELCOME TO HANLAND ESTATE</span>
+            <span class="subtitle-line"></span>
+        </div>
+
+        <h1 class="hero-title">
+            Find Your Perfect
+            <span class="hero-title-highlight">Dream Home</span>
+        </h1>
+
+        <p class="hero-description">
+            Discover luxury living with Dubai's premier real estate agency. From stunning villas to modern apartments,
+            we make your property dreams come true.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="{% url 'main:allproperty' %}" class="btn btn-primary">
+                Explore Properties
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+            </a>
+            <a href="/about/" class="btn btn-outline">
+                Learn More
+            </a>
+        </div>
+    </div>
+
+    <div class="hero-bottom-gradient"></div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats-section">
+    <div class="container stats-grid">
+
+        <div class="stat-item">
+            <div class="stat-icon">
+                <i class="fas fa-building"></i>
+            </div>
+            <h3>500+</h3>
+            <p>Properties Sold</p>
+        </div>
+
+        <div class="stat-item">
+            <div class="stat-icon">
+                <i class="fas fa-users"></i>
+            </div>
+            <h3>1000+</h3>
+            <p>Happy Clients</p>
+        </div>
+
+        <div class="stat-item">
+            <div class="stat-icon">
+                <i class="fas fa-award"></i>
+            </div>
+            <h3>15+</h3>
+            <p>Years Experience</p>
+        </div>
+
+        <div class="stat-item">
+            <div class="stat-icon">
+                <i class="fas fa-globe"></i>
+            </div>
+            <h3>30+</h3>
+            <p>Countries Served</p>
+        </div>
+
+    </div>
+</section>
+
+
+
+<!-- Exclusive Properties -->
+<section class="exclusive-section">
+    <div class="container">
+        <div class="section-header">
+            <span class="subtitle">FEATURED LISTINGS</span>
+            <h2>Premium Off-plan projects</h2>
+            <p>Hand-picked luxury properties in Dubai's most prestigious locations</p>
+        </div>
+
+        <div class="property-grid">
+            <div class="property-card">
+                <a href="{% url 'main:allproperty' %}?category=Villa">
+                    <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200" alt="Villa">
+                    <h3>Villa</h3>
+                </a>
+            </div>
+
+            <div class="property-card">
+                <a href="{% url 'main:allproperty' %}?category=Apartment">
+                    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200" alt="Apartment">
+                    <h3>Apartment</h3>
+                </a>
+            </div>
+
+            <div class="property-card">
+                <a href="{% url 'main:allproperty' %}?category=Commercial">
+                    <img src="https://images.unsplash.com/photo-1582407947304-fd86f028f716?w=1200" alt="Commercial">
+                    <h3>Commercial</h3>
+                </a>
+            </div>
+        </div>
+
+        <div class="view-all">
+            <a href="{% url 'main:allproperty' %}" class="view-btn">
+                View All Properties →
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Explore Dubai -->
+<section class="explore-section">
+    <div class="container">
+        <div class="section-header text-center">
+            <span class="subtitle">PRIME LOCATIONS</span>
+            <h2>Explore Dubai</h2>
+            <p>Discover properties in Dubai's most coveted neighborhoods</p>
+        </div>
+
+        <div class="slider-wrapper">
+            <div class="slider-track" id="locationSlider">
+                {% for i in "1234567890" %}
+                <div class="location-card">
+                    <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=800" alt="Location">
+                    <div class="card-overlay"></div>
+                    <div class="card-content">
+                        <span>150+ Properties</span>
+                        <h3>Dubai Location {{ forloop.counter }}</h3>
+                    </div>
+                    <div class="card-arrow">→</div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="slider-controls">
+            <button class="slider-btn" onclick="slideLeft()">&#10094;</button>
+            <button class="slider-btn" onclick="slideRight()">&#10095;</button>
+        </div>
+    </div>
+</section>
+
+<!-- Why Section -->
+<section class="why-section">
+    <div class="container">
+        <div class="why-grid">
+            <div class="why-content">
+                <span class="subtitle">WHY HANLAND ESTATE</span>
+                <h2>Your Trusted Partner in<br>Dubai Real Estate</h2>
+                <p class="desc">
+                    With over 15 years of experience in the Dubai property market,
+                    we deliver exceptional service and results.
+                </p>
+
+                <ul class="why-list">
+                    <li><span>✔</span> Expert market knowledge & insights</li>
+                    <li><span>✔</span> Personalized service & dedicated agents</li>
+                    <li><span>✔</span> Extensive property network</li>
+                    <li><span>✔</span> Transparent & secure transactions</li>
+                    <li><span>✔</span> Comprehensive after-sales support</li>
+                </ul>
+
+                <a href="{% url 'main:about' %}" class="primary-btn">
+                    Learn More About Us
+                </a>
+            </div>
+
+            <div class="why-image-wrapper">
+                <div class="image-frame"></div>
+                <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=900" alt="Luxury Property"
+                    class="why-image">
+                <div class="rating-card">
+                    <div class="star">★</div>
+                    <div>
+                        <h3>4.9/5</h3>
+                        <p>Client Rating</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section class="services-section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-subtitle">WHAT WE OFFER</span>
+            <h2 class="section-title">Our Premium Services</h2>
+            <p class="section-desc">
+                Comprehensive real estate solutions tailored to your unique needs
+            </p>
+        </div>
+
+        <div class="services-grid">
+            <a href="{% url 'main:luxury' %}" class="service-card">
+                <div class="icon-box">
+                    <img src="{% static 'icons/skyscraper-svgrepo-com.svg' %}" alt="">
+                </div>
+                <h3>Off-Plan Luxury Projects</h3>
+                <p>Exclusive access to Dubai's most prestigious properties</p>
+                <span class="explore">Explore <span>↗</span></span>
+            </a>
+
+            <a href="{% url 'main:buy' %}" class="service-card">
+                <div class="icon-box">
+                    <img src="{% static 'icons/Key-svgrepo-com.svg' %}" alt="">
+                </div>
+                <h3>Buying & Selling Properties</h3>
+                <p>Trusted expertise to buy or sell properties with confidence and ease</p>
+                <span class="explore">Explore <span>↗</span></span>
+            </a>
+
+            <a href="{% url 'main:rent' %}" class="service-card">
+                <div class="icon-box">
+                    <img src="{% static 'icons/contract-svgrepo-com.svg' %}" alt="">
+                </div>
+                <h3>Leasing Services</h3>
+                <p>End-to-end leasing support for hassle-free rentals and long-term value</p>
+                <span class="explore">Explore <span>↗</span></span>
+            </a>
+
+            <a href="{% url 'main:mortgage' %}" class="service-card">
+                <div class="icon-box">
+                    <img src="{% static 'icons/line-chart-svgrepo-com.svg' %}" alt="">
+                </div>
+                <h3>Mortgage Advisory</h3>
+                <p>Expert mortgage guidance to help you secure the best financing options</p>
+                <span class="explore">Explore <span>↗</span></span>
+            </a>
+
+            <a href="{% url 'main:exchange' %}" class="service-card">
+                <div class="icon-box">
+                    <img src="{% static 'icons/currency-rates-svgrepo-com.svg' %}" alt="">
+                </div>
+                <h3>Currency Exchange Assistance</h3>
+                <p>Seamless currency exchange solutions for smooth and secure property transactions</p>
+                <span class="explore">Explore <span>↗</span></span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-box">
+            <div class="cta-pattern"></div>
+            <div class="cta-glow glow-left"></div>
+            <div class="cta-glow glow-right"></div>
+
+            <div class="cta-content">
+                <span class="cta-subtitle">GET STARTED TODAY</span>
+                <h2>Ready to Find Your Dream Property?</h2>
+                <p>
+                    Contact our expert team and let us guide you to the perfect home in Dubai.
+                </p>
+
+                <div class="cta-buttons">
+                    <a href="{% url 'main:allproperty' %}" class="cta-btn primary">
+                        Browse Properties
+                    </a>
+                    <a href="/contact/" class="cta-btn outline">
+                        Contact an Agent
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Stats animation observer
+        const stats = document.querySelectorAll('.stat-item');
+        const observerOptions = {
+            threshold: 0.5,
+            rootMargin: '0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        stats.forEach(stat => {
+            observer.observe(stat);
+        });
+    });
+
+    // Location Slider
+    let slider = document.getElementById("locationSlider");
+    let index = 0;
+    let cardWidth = 324;
+    let autoSlide;
+
+    function slideRight() {
+        index++;
+        if (index > slider.children.length - 4) index = 0;
+        slider.style.transform = `translateX(-${index * cardWidth}px)`;
+    }
+
+    function slideLeft() {
+        index--;
+        if (index < 0) index = slider.children.length - 4;
+        slider.style.transform = `translateX(-${index * cardWidth}px)`;
+    }
+
+    function startAutoSlide() {
+        autoSlide = setInterval(slideRight, 3500);
+    }
+
+    function stopAutoSlide() {
+        clearInterval(autoSlide);
+    }
+
+    slider.addEventListener("mouseenter", stopAutoSlide);
+    slider.addEventListener("mouseleave", startAutoSlide);
+
+    startAutoSlide();
+</script>
+{% endblock %}

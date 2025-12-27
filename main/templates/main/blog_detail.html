@@ -1,0 +1,315 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Hanland Estate - Find Your Dream Home in Dubai{% endblock %}
+
+{% block extra_css %}
+
+ <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .prose h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.875rem;
+            font-weight: 700;
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            color: #1a1a1a;
+        }
+        
+        .prose p {
+            color: #6b7280;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+        
+        .prose blockquote {
+            border-left: 4px solid #d4af37;
+            background: #f9fafb;
+            padding: 1.5rem;
+            border-radius: 0 0.75rem 0.75rem 0;
+            font-style: normal;
+            font-size: 1.25rem;
+            font-family: 'Playfair Display', serif;
+            color: #1a1a1a;
+            margin: 2rem 0;
+        }
+        
+        .animate-fade-up {
+            animation: fadeUp 0.6s ease-out;
+        }
+        
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+    </style>
+
+{% endblock %}
+
+{% block content %}
+
+ <section class="relative h-[60vh] min-h-[500px]">
+        <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('{{ blog.featured_image.url }}');"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-white via-white/60 to-transparent"></div>
+        
+        <div class="container mx-auto px-4 relative h-full flex flex-col justify-end pb-16">
+            <a href="{% url 'main:blog' %}" class="inline-flex items-center gap-2 text-yellow-600 hover:text-yellow-700 transition-colors mb-8 w-fit">
+                <i class="fas fa-arrow-left w-4 h-4"></i> Back to Blog
+            </a>
+            
+            <div class="max-w-4xl animate-fade-up">
+                <span class="inline-block mb-4 bg-yellow-600 text-white px-4 py-1 rounded text-sm font-medium">Lifestyle</span>
+                <h1 class="font-serif text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight text-gray-900">
+                    {{ blog.title }}
+                </h1>
+                
+                <div class="flex flex-wrap items-center gap-6 text-gray-600">
+                    <div class="flex items-center gap-3">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150" 
+                             alt="{{ blog.author }}"
+                             class="w-12 h-12 rounded-full object-cover border-2 border-yellow-600">
+                        <div>
+                            <p class="font-medium text-gray-900">{{ blog.author }}</p>
+                            <p class="text-sm">Luxury Real Estate Specialist and Palm Jumeirah re...</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <span class="flex items-center gap-2">
+                            <i class="far fa-calendar text-yellow-600"></i> {{ blog.published_at|date:"F d, Y" }}
+                        </span>
+                        <span class="flex items-center gap-2">
+                            <i class="far fa-clock text-yellow-600"></i> 7 min read
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Section -->
+    <section class="py-16">
+        <div class="container mx-auto px-4">
+            <div class="grid lg:grid-cols-[1fr_380px] gap-12">
+                <!-- Main Content -->
+                <article class="animate-fade-up">
+                    <!-- Social Share Bar -->
+                    <div class="flex items-center justify-between border-b border-gray-200 pb-6 mb-8">
+                        <div class="flex items-center gap-3">
+                            <span class="text-sm text-gray-600">Share:</span>
+                            <button class="p-2 rounded-full bg-gray-100 hover:bg-yellow-600 hover:text-white transition-colors">
+                                <i class="fab fa-facebook-f text-sm"></i>
+                            </button>
+                            <button class="p-2 rounded-full bg-gray-100 hover:bg-yellow-600 hover:text-white transition-colors">
+                                <i class="fab fa-twitter text-sm"></i>
+                            </button>
+                            <button class="p-2 rounded-full bg-gray-100 hover:bg-yellow-600 hover:text-white transition-colors">
+                                <i class="fab fa-linkedin-in text-sm"></i>
+                            </button>
+                            <button class="p-2 rounded-full bg-gray-100 hover:bg-yellow-600 hover:text-white transition-colors">
+                                <i class="fas fa-link text-sm"></i>
+                            </button>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <button class="flex items-center gap-2 text-sm text-gray-600 hover:text-yellow-600 transition-colors">
+                                <i class="far fa-bookmark"></i> Save
+                            </button>
+                            <button class="flex items-center gap-2 text-sm text-gray-600 hover:text-yellow-600 transition-colors">
+                                <i class="far fa-heart"></i> Like
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Article Content -->
+                    <div class="prose prose-lg max-w-none">
+                        {{ blog.content|safe }}
+                    </div>
+
+                    <!-- Tags -->
+                    <div class="flex flex-wrap gap-2 mt-12 pt-8 border-t border-gray-200">
+                        <span class="text-sm text-gray-600 mr-2">Tags:</span>
+                        <span class="px-3 py-1 border border-gray-300 rounded-full text-sm hover:bg-yellow-600 hover:text-white hover:border-yellow-600 cursor-pointer transition-colors">Dubai Real Estate</span>
+                        <span class="px-3 py-1 border border-gray-300 rounded-full text-sm hover:bg-yellow-600 hover:text-white hover:border-yellow-600 cursor-pointer transition-colors">Investment</span>
+                        <span class="px-3 py-1 border border-gray-300 rounded-full text-sm hover:bg-yellow-600 hover:text-white hover:border-yellow-600 cursor-pointer transition-colors">Property</span>
+                        <span class="px-3 py-1 border border-gray-300 rounded-full text-sm hover:bg-yellow-600 hover:text-white hover:border-yellow-600 cursor-pointer transition-colors">Lifestyle</span>
+                    </div>
+
+                    <!-- Author Card -->
+                    <div class="mt-12 p-8 bg-gray-50 rounded-lg">
+                        <div class="flex flex-col md:flex-row gap-6">
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150" 
+                                 alt="{{ blog.author }}"
+                                 class="w-24 h-24 rounded-full object-cover border-4 border-yellow-600">
+                            <div class="flex-1">
+                                <h3 class="font-serif text-xl font-bold mb-2">About {{ blog.author }}</h3>
+                                <p class="text-gray-600 mb-4">Luxury Real Estate Specialist and Palm Jumeirah resident for 10 years.</p>
+                                <div class="flex gap-3">
+                                    <button class="p-2 rounded-full bg-white hover:bg-yellow-600 hover:text-white transition-colors">
+                                        <i class="fab fa-twitter"></i>
+                                    </button>
+                                    <button class="p-2 rounded-full bg-white hover:bg-yellow-600 hover:text-white transition-colors">
+                                        <i class="fab fa-linkedin-in"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Comments Section -->
+                    <div class="mt-16">
+                        <h3 class="font-serif text-2xl font-bold mb-8 flex items-center gap-3">
+                            <i class="far fa-comment text-yellow-600"></i> Let in Touch
+                        </h3>
+                        
+                        <!-- Comment Form -->
+                        <div class="p-6 mb-8 bg-gray-50 rounded-lg border border-gray-200">
+                            <h4 class="font-medium mb-4">Send Us a Message</h4>
+                            <form method="post">
+                                {% csrf_token %}
+                                <div class="grid md:grid-cols-2 gap-4 mb-4">
+                                    <input type="text" name="name" placeholder="Your Name*" required 
+                                           class="bg-white px-4 py-3 rounded border border-gray-300 focus:border-yellow-600 focus:outline-none">
+                                    <input type="email" name="email" placeholder="Your Email*" required 
+                                           class="bg-white px-4 py-3 rounded border border-gray-300 focus:border-yellow-600 focus:outline-none">
+                                </div>
+                                <input type="tel" name="phone" placeholder="Your Number" 
+                                       class="w-full bg-white px-4 py-3 rounded border border-gray-300 focus:border-yellow-600 focus:outline-none mb-4">
+                                <textarea name="message" placeholder="Your Message*" required rows="4" 
+                                          class="w-full bg-white px-4 py-3 rounded border border-gray-300 focus:border-yellow-600 focus:outline-none mb-4"></textarea>
+                                <button type="submit" class="bg-gray-900 text-white px-6 py-3 rounded hover:bg-yellow-600 transition-colors font-medium">
+                                    Send Message
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Sidebar -->
+                <aside class="space-y-8">
+                    <!-- Categories -->
+                    <div class="p-6 bg-gray-50 rounded-lg border border-gray-200">
+                        <h4 class="font-serif font-bold mb-4">Categories</h4>
+                        <div class="space-y-3">
+                            {% for category in categories %}
+                            <a href="{% url 'main:blog' %}" class="flex items-center justify-between group hover:text-yellow-600 transition-colors">
+                                <span>{{ category }}</span>
+                                <i class="fas fa-chevron-right text-xs opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                            </a>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <!-- Newsletter -->
+                    <div class="p-6 bg-gradient-to-br from-yellow-600 to-yellow-700 text-white rounded-lg">
+                        <h4 class="font-serif font-bold mb-2">Subscribe to Newsletter</h4>
+                        <p class="text-yellow-100 text-sm mb-4">Get the latest real estate insights delivered to your inbox.</p>
+                        <form method="post" action="{% url 'main:blog' %}">
+                            {% csrf_token %}
+                            <input type="email" name="newsletter_email" placeholder="Your email" required 
+                                   class="w-full bg-white/10 border border-white/20 text-white placeholder-yellow-100 px-4 py-3 rounded mb-3 focus:outline-none focus:bg-white/20">
+                            <button type="submit" class="w-full bg-white text-yellow-600 px-4 py-3 rounded font-medium hover:bg-yellow-50 transition-colors">
+                                Subscribe
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Related Posts -->
+                    <div>
+                        <h4 class="font-serif font-bold mb-6">Related Articles</h4>
+                        <div class="space-y-4">
+                            {% for post in recent_posts %}
+                            <a href="{% url 'main:blog_detail' post.slug %}" class="flex gap-4 group">
+                                <img src="{{ post.featured_image.url }}" 
+                                     alt="{{ post.title }}"
+                                     class="w-20 h-20 rounded-lg object-cover group-hover:scale-105 transition-transform">
+                                <div class="flex-1">
+                                    <h5 class="font-medium text-sm line-clamp-2 group-hover:text-yellow-600 transition-colors">
+                                        {{ post.title }}
+                                    </h5>
+                                    <p class="text-xs text-gray-600 mt-1">{{ post.published_at|date:"F d, Y" }}</p>
+                                </div>
+                            </a>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <!-- Sticky CTA -->
+                    <div class="p-6 border-2 border-yellow-600/30 bg-yellow-50 rounded-lg sticky top-24">
+                        <h4 class="font-serif font-bold mb-2">Need Expert Advice?</h4>
+                        <p class="text-sm text-gray-600 mb-4">Our real estate experts are here to help you make informed decisions.</p>
+                        <a href="{% url 'main:agent' %}" class="block w-full bg-yellow-600 text-white text-center px-4 py-3 rounded font-medium hover:bg-yellow-700 transition-colors">
+                            Contact Us
+                        </a>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <!-- More Articles Section -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between mb-12">
+                <h2 class="font-serif text-3xl font-bold">More Articles</h2>
+                <a href="{% url 'main:blog' %}" class="border border-gray-300 px-6 py-2 rounded hover:bg-yellow-600 hover:text-white hover:border-yellow-600 transition-colors">
+                    View All Articles
+                </a>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {% for post in related_posts %}
+                <a href="{% url 'main:blog_detail' post.slug %}" class="group">
+                    <div class="overflow-hidden border border-gray-200 hover:border-yellow-600 transition-colors h-full rounded-lg bg-white">
+                        <div class="relative aspect-[16/10] overflow-hidden">
+                            <img src="{{ post.featured_image.url }}" 
+                                 alt="{{ post.title }}"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-4 left-4 bg-yellow-600 text-white px-3 py-1 rounded text-sm">
+                                Lifestyle
+                            </span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-4 text-sm text-gray-600 mb-3">
+                                <span class="flex items-center gap-1">
+                                    <i class="far fa-calendar text-xs"></i> {{ post.published_at|date:"F d, Y" }}
+                                </span>
+                                <span class="flex items-center gap-1">
+                                    <i class="far fa-clock text-xs"></i> 7 min read
+                                </span>
+                            </div>
+                            <h3 class="font-serif font-bold text-lg group-hover:text-yellow-600 transition-colors line-clamp-2">
+                                {{ post.title }}
+                            </h3>
+                            <p class="text-gray-600 text-sm mt-2 line-clamp-2">{{ post.excerpt }}</p>
+                        </div>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+{% endblock %}   
+
+{% endblock %}
